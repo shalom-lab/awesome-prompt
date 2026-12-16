@@ -12,6 +12,7 @@
     "note": "Dieser Link öffnet den öffentlichen Katalog. Private Prompts und Tokens sind nicht enthalten."
   },
   "organize": {
+    "editPrompt": "Prompt bearbeiten",
     "anyPin": "Alle Zustände",
     "edit": "Kategorie und Tags",
     "short": "Zuordnen",
@@ -53,10 +54,8 @@
     "edit": "Beitrag bearbeiten",
     "preview": "Veröffentlichung prüfen",
     "title": "Titel",
-    "category": "Kategorie",
-    "tags": "Tags (Leerzeichen oder Komma)",
     "text": "Prompt",
-    "hint": "Sie bearbeiten eine Kopie. Repository, Token, private Tags und Markierungen bleiben privat.",
+    "hint": "Alle Prompts erscheinen mit ihren eigenen Kategorien und Tags in einem öffentlichen Issue. Mit × entfernst du vertrauliche Angaben nur aus dieser Kopie.",
     "warning": "Ihr GitHub-Name und das Issue sind sofort öffentlich, auch während der Prüfung. Nur genehmigte und vom Team hinzugefügte Beiträge erscheinen im Katalog.",
     "consent": "Ich habe auf vertrauliche Daten geprüft und stimme der Veröffentlichung zu.",
     "cancel": "Abbrechen",
@@ -78,6 +77,7 @@
     "mine": "Meine Prompts",
     "title": "Easy Prompt verbinden",
     "help": "Sync in Easy Prompt aktivieren und ein Lesetoken nur für dieses private Repository nutzen. Zugangsdaten bleiben im localStorage und sind für Skripte desselben Ursprungs lesbar. Nur auf vertrauenswürdigen Geräten und Seiten nutzen.",
+    "connecting": "Verbinde mit GitHub…",
     "connect": "Speichern und verbinden",
     "refresh": "Aktualisieren",
     "disconnect": "Trennen",
@@ -125,10 +125,10 @@
     "noSelected": "Nichts ausgewählt",
     "remove": "Entfernen",
     "clearAll": "Auswahl aufheben",
-    "export": "Auswahl exportieren",
-    "simpleMode": "Nur Text exportieren"
+    "export": "Auswahl exportieren"
   },
   "toast": {
+    "promptSaved": "Prompt in deiner privaten Bibliothek gespeichert",
     "added": "Hinzugefügt ohne Duplikate: {count}",
     "exists": "Bereits in deiner Bibliothek",
     "organized": "Kategorie und Tags gespeichert",

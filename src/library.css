@@ -371,19 +371,19 @@ button.keyword-tag { border: 0; font-family: inherit; overflow-wrap: anywhere; }
   .app-container .prompt-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 305px), 1fr)); }
 }
 .locale-code { display: none; }
-@media (max-width: 1100px) {
+@media (max-width: 1200px) {
   .header .github-link .link-text { display: none; }
   .header .github-link { padding: 0 5px; }
   .header .github-links { display: flex; }
 }
-@media (max-width: 930px) {
+@media (max-width: 1060px) {
   .header .github-links { display: none; }
 }
 @media (max-width: 1024px) {
   .app-container .filter-section h3 { display: none; }
   .app-container .filters { padding: 12px 16px; }
 }
-@media (max-width: 860px) {
+@media (max-width: 960px) {
   .header { flex-wrap: wrap; gap: 0; padding-top: 12px; margin-bottom: 16px; }
   .header .library-tabs { order: 3; width: 100%; height: 46px; gap: 24px; }
   .header .actions { gap: 2px; }
@@ -415,6 +415,50 @@ button.keyword-tag { border: 0; font-family: inherit; overflow-wrap: anywhere; }
   .header .library-tabs button { font-size: 13px; }
 }
 
+.header .settings-tab[aria-pressed=true] { color: var(--ink); background: var(--tint); }
+.discovery.compact, .library-tools, .loading-library {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.discovery.compact .search-container { margin: 0; flex: 1; min-width: 0; }
+.library-tools { gap: 10px; }
+.library-tools a { white-space: nowrap; font: 600 13px system-ui; color: var(--ink); text-decoration: none; }
+.library-tools a:hover { text-decoration: underline; }
+.library-tools button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  background: var(--card-bg);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  cursor: pointer;
+}
+.library-tools button:hover { background: var(--tint); color: var(--ink); }
+.library-tools button:disabled { cursor: progress; }
+.loading-library { justify-content: center; padding: 12vh 0; color: var(--ink); font-size: 14px; gap: 8px; }
+.loading-library .connect-spinner { border-bottom-color: var(--tint); border-left-color: var(--tint); }
+.library-error { color: #ce544c; margin-bottom: 12px; }
+.dark-mode .library-error { color: #ffad98; }
+@media (prefers-reduced-motion: no-preference) {
+  .library-tools button:disabled svg { animation: connect-spin .9s linear infinite; }
+}
+@media (max-width: 650px) {
+  .discovery.compact { flex-wrap: wrap; gap: 6px; }
+  .discovery.compact .search-container { flex-basis: 100%; }
+  .library-tools { margin-left: auto; }
+  .library-tools button { width: 32px; height: 32px; }
+}
+@media (max-width: 360px) {
+  .header h1 { font-size: 13px; }
+  .header .brand { width: 22px; height: 22px; }
+  .header .actions { gap: 0; }
+  .header .actions .locale-code { padding-left: 2px; padding-right: 14px; }
+  .header .icon-btn { width: 27px; }
+  .header .logo-container { gap: 5px; }
+}
 .connection.login { max-width: 540px; margin: clamp(24px, 7vh, 90px) auto; padding: clamp(22px, 4vw, 36px); box-shadow: 0 10px 36px #1e34690a; }
 .connection.login form { flex-direction: column; align-items: stretch; }
 .login .lock { width: 44px; height: 44px; display: grid; place-items: center; color: var(--ink); background: var(--tint); border-radius: 12px; }
@@ -423,6 +467,22 @@ button.keyword-tag { border: 0; font-family: inherit; overflow-wrap: anywhere; }
 .login label { font: 600 14px system-ui; margin-top: 6px; }
 .connection.login input { display: block; width: 100%; margin-top: 7px; }
 .login button { margin-top: 10px; }
+.login .connect-button { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.login .connect-button:disabled { opacity: 1; cursor: progress; }
+.connect-spinner {
+  width: 14px;
+  height: 14px;
+  box-sizing: border-box;
+  border: 2px solid #ffffff59;
+  border-top-color: currentColor;
+  border-right-color: currentColor;
+  border-radius: 50%;
+  animation: connect-spin .8s linear infinite;
+}
+@keyframes connect-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .connect-spinner { animation: none; }
+}
 .connection [role=alert] { color: #ce544c; }
 .dark-mode .connection [role=alert] { color: #ffad98; }
 @media (max-width: 520px) {
@@ -433,7 +493,9 @@ button.keyword-tag { border: 0; font-family: inherit; overflow-wrap: anywhere; }
   .header .language-select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
   .language-select-container:focus-within { outline: 2px solid var(--ink); border-radius: 6px; }
   .header .library-tabs { overflow-x: auto; }
-  .app-container .modal-actions, .app-container .export-options { flex-wrap: wrap; gap: 8px; }
+  .app-container .modal-actions { flex-wrap: wrap; gap: 6px; }
+  .app-container .modal-footer { padding: 12px 14px; }
+  .app-container .modal-actions button { padding: 8px 10px; }
 }
 
 .credential-state { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: 13px; }
@@ -448,4 +510,22 @@ button.keyword-tag { border: 0; font-family: inherit; overflow-wrap: anywhere; }
 .favorites-filter span { font-size: 12px; }
 .app-container .prompt-header { gap: 6px; }
 
-.add-market:hover { color: var(--ink); background: var(--tint); border-radius: 5px; }
+.prompt-editor { width: min(94vw, 560px); padding: clamp(16px, 4vw, 24px); }
+.prompt-editor label { display: block; font-weight: 600; }
+.prompt-editor textarea, .prompt-editor input:not([type=checkbox]) {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 6px 0 14px;
+  padding: 9px 11px;
+  color: var(--text-color);
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font: 400 14px/1.5 system-ui;
+}
+.prompt-editor textarea { resize: vertical; min-height: 96px; max-height: 40vh; }
+.prompt-editor :is(textarea, input):focus-visible { outline: 2px solid #668de8; outline-offset: 1px; }
+.prompt-editor .tag-list:empty { display: none; }
+.prompt-editor .tag-list button { padding: 4px 8px; font-size: 12px; }
+.prompt-editor label:has(input[type=password]) { font-size: 13px; font-weight: 400; color: var(--text-secondary); }

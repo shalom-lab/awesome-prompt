@@ -6,8 +6,8 @@
         <h1>{{ t('header.title') }}</h1>
       </div>
       <nav class="library-tabs">
-        <button :aria-pressed="!personal" @click="switchLibrary(false)">{{ t('library.market') }}</button>
-        <button :aria-pressed="personal" @click="switchLibrary(true)">{{ t('library.mine') }}</button>
+        <button :aria-pressed="activeTab === 'featured'" @click="switchTab('featured')">{{ t('library.market') }}</button>
+        <button :aria-pressed="personal" @click="switchTab('mine')">{{ t('library.mine') }}</button>
       </nav>
       <div class="actions">
         <div class="github-links">
@@ -28,6 +28,13 @@
         <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10.5 6-4m-6 7 6 4"/></svg>
         <span>{{ t('social.site') }}</span>
       </button>
+        <button class="icon-btn settings-tab" :title="t('library.settings')" :aria-label="t('library.settings')"
+          :aria-pressed="activeTab === 'settings'" @click="switchTab('settings')">
+          <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9.5 4.4 10.2 2h3.6l.7 2.4 2.1 1.2 2.5-.6 1.8 3.1-1.7 1.9v4l1.7 1.9-1.8 3.1-2.5-.6-2.1 1.2-.7 2.4h-3.6l-.7-2.4-2.1-1.2-2.5.6-1.8-3.1L4.8 14v-4L3.1 8.1 4.9 5l2.5.6Z"/>
+            <circle cx="12" cy="12" r="3.3"/>
+          </svg>
+        </button>
         <button @click="toggleDarkMode" class="icon-btn" :title="t('batch.theme')" :aria-label="t('batch.theme')">
           <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true">
             <g v-if="darkMode"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
@@ -44,22 +51,15 @@
       </div>
     </header>
     <SocialDialog v-if="social" :url="social.url" :count="social.count" :labels="messages[currentLang].social" @close="social = null" />
-    <section v-if="!personal && collection" class="collection">
+    <section v-if="activeTab === 'featured' && collection" class="collection">
       <strong>{{ t('social.collection') }} · {{ collection.length }}</strong>
       <span v-if="missingCount">{{ t('social.missing').replace('{count}', missingCount) }}</span>
       <button @click="clearCollection">{{ t('social.all') }}</button>
     </section>
-    <ShareDialog v-if="sharing !== null" :texts="sharing" :labels="messages[currentLang].share"
-      :categories="marketCategories" @close="sharing = null" />
-    <section v-if="personal" class="connection" :class="{ login: !snapshot }">
-      <template v-if="snapshot">
-        <strong>{{ repo }} · {{ snapshot.length }}</strong>
-        <a href="https://github.com/shalom-lab/awesome-prompt/issues?q=is%3Aissue%20author%3A%40me%20%22%5BPrompt%5D%22%20in%3Atitle"
-          target="_blank" rel="noopener noreferrer">{{ t('share.mine') }} ↗</a>
-        <button :disabled="busy" @click="connect(false)">{{ busy ? '…' : t('library.refresh') }}</button>
-        <button @click="disconnect">{{ t('library.settings') }}</button>
-      </template>
-      <form v-else autocomplete="off" @submit.prevent="connect(true)">
+    <ShareDialog v-if="sharing !== null" :records="sharing" :labels="messages[currentLang].share"
+      :remove-label="t('modal.remove')" @close="sharing = null" />
+    <section v-if="activeTab === 'settings'" class="connection login">
+      <form autocomplete="off" @submit.prevent="connect(true)">
         <div class="lock"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 1 1 10 0v3m-5 5v2"/></svg></div>
         <h2>{{ t('library.settings') }} · GitHub</h2>
         <div class="credential-state">
@@ -73,11 +73,17 @@
         <label>{{ t('library.token') }}
         <input v-model.trim="draftToken" type="password" :required="!canReuse" :disabled="busy" autocomplete="new-password" :placeholder="canReuse ? t('library.keep') : t('library.token')" :aria-label="t('library.token')">
         </label>
-        <button :disabled="busy">{{ busy ? '…' : t('library.connect') }}</button>
+        <button class="connect-button" :disabled="busy" :aria-busy="busy">
+          <span v-if="busy" class="connect-spinner" aria-hidden="true"></span>
+          <span aria-live="polite">{{ t(busy ? 'library.connecting' : 'library.connect') }}</span>
+        </button>
       </form>
       <p v-if="failure" role="alert">{{ failure }}</p>
     </section>
-    <template v-if="!personal || snapshot">
+    <div v-else-if="personal && !snapshot" class="loading-library" role="status">
+      <span class="connect-spinner" aria-hidden="true"></span>{{ t('library.connecting') }}
+    </div>
+    <template v-else>
     <section class="discovery" :class="{ compact: personal }">
       <LibraryArt v-if="!personal" />
       <h2 v-if="!personal">{{ t('library.heading') }}</h2>
@@ -86,7 +92,15 @@
         <span>{{ filteredPrompts.length }} / {{ prompts.length }}</span>
         <input type="search" :aria-label="t('search.placeholder')" v-model="searchQuery" :placeholder="t('search.placeholder')" class="search-input" />
       </div>
+      <div v-if="personal" class="library-tools">
+        <a href="https://github.com/shalom-lab/awesome-prompt/issues?q=is%3Aissue%20author%3A%40me%20%22%5BPrompt%5D%22%20in%3Atitle"
+          target="_blank" rel="noopener noreferrer">{{ t('share.mine') }} ↗</a>
+        <button :disabled="busy" :aria-label="t('library.refresh')" :title="t('library.refresh')" @click="connect(false)">
+          <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0 0 5M20 4v6h-6"/></svg>
+        </button>
+      </div>
     </section>
+    <p v-if="personal && failure" class="library-error" role="alert">{{ failure }}</p>
 
     <!-- 类别 Tab 导航 -->
     <div class="category-tabs">
@@ -105,7 +119,7 @@
       <button v-for="category in visibleCategories" :key="category" class="tab-btn mapped" :style="categoryColor(category)" :class="{
         active: selectedCategories.includes(category)
       }" @click="toggleCategory(category)">
-        {{ category }}
+        {{ category || t('organize.empty') }}
         <span class="tab-count">{{ getCategoryCount(category) }}</span>
       </button>
       <button v-if="expanded || uniqueCategories.length > visibleCategories.length" class="tab-btn more" @click="expanded = !expanded" :aria-expanded="expanded">
@@ -147,10 +161,7 @@
                 <input type="checkbox" :aria-label="prompt.text.slice(0, 60)" :checked="isSelected(prompt)" @change="togglePromptSelection(prompt)" @click.stop>
                 <span class="select-checkmark"></span>
               </label>
-              <button v-if="!personal" class="star-action add-market" :title="t('library.add')" :aria-label="t('library.add')" @click.stop="openAdd([prompt])">
-                <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-              </button>
-              <button v-else class="star-action" :disabled="busy" :aria-pressed="isFavorite(prompt)" @click.stop="toggleFavorite(prompt)"
+              <button v-if="personal" class="star-action" :disabled="busy" :aria-pressed="isFavorite(prompt)" @click.stop="toggleFavorite(prompt)"
                 :title="t(isFavorite(prompt) ? 'stars.remove' : 'stars.add')" :aria-label="t(isFavorite(prompt) ? 'stars.remove' : 'stars.add')">
                 <StarIcon />
               </button>
@@ -158,7 +169,7 @@
                 <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg>
               </button>
               <span class="category-tag" :style="categoryColor(prompt.category)">
-                {{ prompt.category }}
+                {{ prompt.category || t('organize.empty') }}
               </span>
             </div>
             <small v-if="personal" class="pin-state">{{ t(prompt.pinned ? 'library.pinned' : 'library.unpinned') }}</small>
@@ -170,8 +181,8 @@
               </button>
             </div>
             <div v-if="personal && !selectedPrompts.length" class="card-actions">
-              <button class="share-button" :disabled="busy" @click="openEditor([prompt])">{{ t('organize.edit') }}</button>
-              <button class="share-button" :disabled="busy" @click="sharing = [prompt.text]">{{ t('batch.share') }} ↗</button>
+              <button class="share-button" :disabled="busy" @click="openEditor([prompt])">{{ t('organize.editPrompt') }}</button>
+              <button class="share-button" :disabled="busy" @click="openSubmission([prompt])">{{ t('batch.share') }} ↗</button>
             </div>
           </div>
         </transition-group>
@@ -183,13 +194,13 @@
     </div>
 
     </template>
-    <div v-if="selectedPrompts.length && !showModal" class="batch-bar" role="group" :aria-label="t('batch.review')">
+    <div v-if="selectedPrompts.length" class="batch-bar" role="group" :aria-label="t('batch.review')">
       <button class="review" @click="showSelectedPrompts" :title="t('batch.review')">{{ countText('selected') }}</button>
       <button v-if="filteredPrompts.some(p => !isSelected(p))" @click="selectResults">{{ t('batch.all') }}</button>
       <div class="batch-actions">
         <button v-if="!personal" class="primary" @click="openAdd(selectedPrompts)">{{ t('library.add') }}</button>
         <button :class="{ primary: personal }" @click="showSelectedPrompts">{{ t('batch.export') }}</button>
-        <button v-if="personal" :disabled="busy" @click="sharing = selectedPrompts.map(p => p.text)">{{ t('batch.share') }}</button>
+        <button v-if="personal" :disabled="busy" @click="openSubmission(selectedPrompts)">{{ t('batch.share') }}</button>
         <button v-else @click="openSocial(selectedPrompts)">{{ t('batch.share') }}</button>
         <button v-if="personal" :disabled="busy" @click="openEditor(selectedPrompts, true)">{{ t('organize.short') }}</button>
         <button v-if="personal" class="danger" :disabled="busy" @click="confirmDelete">{{ t('batch.delete') }}</button>
@@ -209,7 +220,7 @@
         <p v-if="addError" role="alert">{{ addError }}</p>
         <footer>
           <button type="button" @click="addDialog.close()" :disabled="busy">{{ t('share.cancel') }}</button>
-          <button class="primary" :disabled="busy">{{ busy ? '…' : t('library.add') }}</button>
+          <button class="primary" :disabled="busy">{{ t(busy ? 'organize.saving' : 'library.add') }}</button>
         </footer>
       </form>
     </dialog>
@@ -225,16 +236,19 @@
         </footer>
       </form>
     </dialog>
-    <dialog ref="editor" class="delete-dialog organize" aria-labelledby="organize-title"
+    <dialog ref="editor" class="delete-dialog organize prompt-editor" aria-labelledby="organize-title"
       @cancel="editing && $event.preventDefault()" @close="draft = null; writeToken = ''">
-      <form v-if="draft" autocomplete="off" @submit.prevent="saveMetadata">
-        <h2 id="organize-title">{{ t('organize.edit') }} · {{ draft.indexes.length }}</h2>
-        <p>{{ draft.indexes.length > 1 ? t('organize.batch') : snapshot[draft.indexes[0]].text.slice(0, 100) }}</p>
-        <label><input v-if="draft.batch" type="checkbox" v-model="draft.setCategory">{{ t('organize.category') }}</label>
+      <form v-if="draft" autocomplete="off" @submit.prevent="saveEdits">
+        <h2 id="organize-title">{{ draft.batch ? t('organize.edit') + ' · ' + draft.indexes.length : t('organize.editPrompt') }}</h2>
+        <p v-if="draft.batch">{{ t('organize.batch') }}</p>
+        <label v-else>{{ t('share.text') }}
+          <textarea v-model="draft.text" required rows="6" :disabled="editing"></textarea>
+        </label>
+        <label><input v-if="draft.batch" :disabled="editing" type="checkbox" v-model="draft.setCategory">{{ t('organize.category') }}</label>
         <input v-model.trim="draft.category" :disabled="!draft.setCategory || editing" list="known-categories"
           :placeholder="t(draft.setCategory ? 'organize.empty' : 'organize.keep')" maxlength="80">
         <datalist id="known-categories"><option v-for="c in categoryOptions" :key="c" :value="c" /></datalist>
-        <label><input v-if="draft.batch" type="checkbox" v-model="draft.setTags">{{ t('organize.tags') }}</label>
+        <label><input v-if="draft.batch" :disabled="editing" type="checkbox" v-model="draft.setTags">{{ t('organize.tags') }}</label>
         <div class="tag-list">
           <button v-for="tag in draft.tags" :key="tag" type="button" :disabled="editing || !draft.setTags"
             :aria-label="t('organize.remove') + ' ' + tag" @click="draft.tags = draft.tags.filter(t => t !== tag)">{{ tag }} ×</button>
@@ -248,7 +262,7 @@
         <p role="alert" v-if="draft.error">{{ draft.error }}</p>
         <footer>
           <button type="button" @click="editor.close()" :disabled="editing">{{ t('share.cancel') }}</button>
-          <button class="primary" :disabled="editing || !(draft.setTags || draft.setCategory)">{{ t(editing ? 'organize.saving' : 'organize.save') }}</button>
+          <button class="primary" :disabled="editing || (draft.batch ? !(draft.setTags || draft.setCategory) : !draft.text.trim())">{{ t(editing ? 'organize.saving' : 'organize.save') }}</button>
         </footer>
       </form>
     </dialog>
@@ -270,17 +284,18 @@
       </form>
     </dialog>
     <!-- 已选提示词模态框 -->
-    <div class="modal-overlay" v-if="showModal" @keydown.esc="closeModal" @click="closeModal">
-      <div class="modal-container" @click.stop>
+    <dialog ref="reviewDialog" class="modal-overlay" aria-labelledby="review-title"
+      @cancel.prevent="closeModal" @click.self="closeModal">
+      <div class="modal-container" v-if="reviewing">
         <div class="modal-header">
-          <h2>{{ t('modal.title').replace('{count}', selectedPrompts.length) }}</h2>
+          <h2 id="review-title">{{ t('modal.title').replace('{count}', selectedPrompts.length) }}</h2>
           <button class="close-btn" :aria-label="t('social.close')" @click="closeModal">×</button>
         </div>
         <div class="modal-body">
           <div v-for="(prompt, index) in selectedPrompts" :key="index" class="selected-prompt-item">
             <div class="selected-prompt-header">
               <span class="category-tag" :style="categoryColor(prompt.category)">
-                {{ prompt.category }}
+                {{ prompt.category || t('organize.empty') }}
               </span>
               <div class="tag-list"><span v-for="tag in prompt.tags" :key="tag" class="keyword-tag">{{ tag }}</span></div>
               <button class="remove-btn" @click="removeSelectedPrompt(prompt)">
@@ -297,21 +312,15 @@
           </div>
         </div>
         <div class="modal-footer">
-          <div class="export-options">
-            <label class="simple-mode-label">
-              <input type="checkbox" v-model="simpleExportMode">
-              <span>{{ t('modal.simpleMode') }}</span>
-            </label>
-            <a href="https://github.com/shalom-lab/easy-prompt" 
-               target="_blank" 
-               class="easy-prompt-link"
-               :title="t('header.easyPrompt')">
-              <svg height="20" width="20" viewBox="0 0 16 16" class="github-icon">
-                <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
-              </svg>
-              Easy Prompt
-            </a>
-          </div>
+          <a href="https://github.com/shalom-lab/easy-prompt"
+             target="_blank" rel="noopener noreferrer"
+             class="easy-prompt-link"
+             :title="t('header.easyPrompt')">
+            <svg height="17" width="17" aria-hidden="true" viewBox="0 0 16 16" class="github-icon">
+              <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+            </svg>
+            Easy Prompt
+          </a>
           <div class="modal-actions">
             <button class="clear-btn" @click="clearSelected" :disabled="!selectedPrompts.length">
               {{ t('modal.clearAll') }}
@@ -322,7 +331,7 @@
           </div>
         </div>
       </div>
-    </div>
+    </dialog>
 
     <div role="status" class="toast" :class="{ 'show-toast': showToast }">
       {{ toastMessage }}
@@ -340,7 +349,7 @@ import LibraryArt from './LibraryArt.vue'
 import SocialDialog from './SocialDialog.vue'
 import ShareDialog from './ShareDialog.vue'
 import { readCredentials, saveCredentials, forgetCredentials } from './credentials.mjs'
-import { publicRecord, addFromMarket, readSnapshot, changeFavorite, removeRecords, organizeRecords, splitTags, repositoryName } from './private'
+import { featuredCopy, publicRecord, addFromMarket, readSnapshot, changeFavorite, removeRecords, organizeRecords, splitTags, repositoryName } from './private'
 
 
 const brandUrl = import.meta.env.BASE_URL + 'logo.svg'
@@ -420,7 +429,7 @@ async function publicId(text) {
   return Array.from(new Uint8Array(bytes, 0, 8), b => b.toString(16).padStart(2, '0')).join('')
 }
 
-async function openSocial(items) {
+function openSocial(items) {
   const url = new URL(location.pathname, location.origin)
   if (items.length) {
     if (personal.value || items.some(item => !market.value.includes(item))) return
@@ -430,16 +439,14 @@ async function openSocial(items) {
   social.value = { url: url.href, count: items.length }
 }
 
-async function loadCollection() {
+function loadCollection() {
   const hash = location.hash
   if (!/^#prompts=[a-f0-9]{16}(\.[a-f0-9]{16})*$/.test(hash)) {
     collection.value = null
     return
   }
   const requested = new Set(hash.slice(9).split('.'))
-  const ids = market.value.map(item => item.publicId)
-  if (hash !== location.hash) return
-  collection.value = market.value.filter((_, i) => requested.delete(ids[i]))
+  collection.value = market.value.filter(item => requested.delete(item.publicId))
   missingCount.value = requested.size
   if (!personal.value) resetFilters()
 }
@@ -449,9 +456,14 @@ function clearCollection() {
   resetFilters()
 }
 
-const marketCategories = computed(() => [...new Set(market.value.map(p => p.category))])
+const marketCategories = computed(() => [...new Set(market.value.map(p => p.category).filter(Boolean))])
 const sharing = ref(null)
-const personal = ref(false)
+function openSubmission(items) {
+  if (!personal.value || busy.value || !items.length) return
+  sharing.value = items.map(item => publicRecord(snapshot.value[item.index]))
+}
+const activeTab = ref('featured')
+const personal = computed(() => activeTab.value === 'mine')
 const snapshot = ref(null)
 const snapshotSha = ref('')
 const deleteDialog = ref(null)
@@ -462,8 +474,7 @@ function countText(key) {
   return t.value('batch.' + key).replace('{count}', selectedPrompts.value.length)
 }
 function selectResults() {
-  const seen = new Set(selectedPrompts.value.map(p => p.index))
-  selectedPrompts.value.push(...filteredPrompts.value.filter(p => !seen.has(p.index)))
+  selectedPrompts.value.push(...filteredPrompts.value.filter(p => !isSelected(p)))
 }
 function confirmDelete() {
   if (personal.value && !busy.value && selectedPrompts.value.length) deleteDialog.value.showModal()
@@ -499,10 +510,10 @@ const editing = ref(false)
 const categoryOptions = computed(() => [...new Set([...marketCategories.value, ...(snapshot.value || []).map(p => p.category).filter(Boolean)])])
 async function openEditor(items, categorize = false) {
   if (busy.value || !personal.value || !items.length) return
-  const batch = items.length > 1
+  const batch = categorize
   const first = snapshot.value[items[0].index]
-  draft.value = { indexes: items.map(p => p.index), batch, setCategory: categorize || !batch, setTags: !batch,
-    category: batch ? '' : first.category, tags: batch ? [] : [...first.tags], input: '', error: '' }
+  draft.value = { indexes: items.map(p => p.index), batch, setCategory: true, setTags: !batch,
+    text: batch ? '' : first.text, category: batch ? '' : first.category, tags: batch ? [] : [...first.tags], input: '', error: '' }
   await nextTick()
   editor.value.showModal()
   if (categorize) editor.value.querySelector('input[list]').focus()
@@ -513,20 +524,27 @@ function addTags() {
   d.tags = [...new Set([...d.tags, ...splitTags(d.input)])]
   d.input = ''
 }
-async function saveMetadata() {
+async function saveEdits() {
   if (!editor.value.open || editing.value || !personal.value || busy.value) return
   addTags()
   const d = draft.value
   const patch = {}
-  if (d.setCategory) patch.category = d.category
-  if (d.setTags) patch.tags = d.tags
+  const original = d.batch ? null : snapshot.value[d.indexes[0]]
+  if (original && !d.text.trim()) return
+  if (original && d.text !== original.text) patch.text = d.text
+  if (d.setCategory && d.category !== original?.category) patch.category = d.category
+  if (d.setTags && JSON.stringify(d.tags) !== JSON.stringify(original?.tags)) patch.tags = d.tags
+  if (!Object.keys(patch).length) {
+    editor.value.close()
+    return
+  }
   editing.value = true
   try {
     snapshotSha.value = await organizeRecords(repo.value, writeToken.value || saved.value.token, snapshotSha.value, d.indexes, patch)
     for (const i of d.indexes) Object.assign(snapshot.value[i], patch)
     resetFilters()
     editor.value.close()
-    showToastMessage('organized')
+    showToastMessage(d.batch ? 'organized' : 'promptSaved')
   } catch (err) {
     d.error = t.value(['409', '422'].includes(err.message) ? 'batch.conflict' : 'organize.error')
   } finally {
@@ -557,7 +575,7 @@ function resetFilters() {
   pinScope.value = 'all'
   selectedCategories.value = []
   selectedTags.value = []
-  if (showModal.value) closeModal()
+  closeModal()
   selectedPrompts.value = []
   searchQuery.value = tagFilter.value = ''
   expanded.value = showFilters.value = false
@@ -577,12 +595,15 @@ function disconnect() {
   repo.value = saved.value.repo
   resetFilters()
 }
-function switchLibrary(next) {
-  if (next === personal.value) return
+function switchTab(next) {
+  if (next === activeTab.value) return
+  if (next === 'mine' && activeTab.value === 'settings' && !savedPair.value) {
+    document.querySelector('.login input')?.focus()
+    return
+  }
   disconnect()
-  personal.value = next
-  simpleExportMode.value = false
-  if (next && savedPair.value) connect(false)
+  activeTab.value = next === 'mine' && !savedPair.value ? 'settings' : next
+  if (personal.value) connect(false)
 }
 
 function clearCredentials() {
@@ -618,11 +639,13 @@ async function connect(persist) {
         }
       }
       resetFilters()
+      activeTab.value = 'mine'
       snapshot.value = data.items
       snapshotSha.value = data.sha
     }
   } catch (error) {
-    if (controller === request && personal.value && busy.value) {
+    if (controller === request && busy.value) {
+      if (!snapshot.value) activeTab.value = 'settings'
       const status = /^\d{3}$/.test(error.message) ? ' (' + error.message + ')' : ''
       failure.value = t.value(['401', '403'].includes(error.message) ? 'library.denied' : 'library.error') + status
     }
@@ -643,9 +666,9 @@ const toastMessage = ref('')
 const darkMode = ref(false)
 const showAllTags = ref(false)
 const tagFilter = ref('')
-const showModal = ref(false)
+const reviewDialog = ref(null)
+const reviewing = ref(false)
 const currentLang = ref(preferredLanguage())
-const simpleExportMode = ref(false)
 
 // 翻译函数
 const t = computed(() => (key) => {
@@ -679,7 +702,7 @@ const loadPrompts = async () => {
     market.value = await Promise.all(data.map(async (p, index) => ({
       ...publicRecord(p), index, publicId: await publicId(p.text)
     })))
-    await loadCollection()
+    loadCollection()
   } catch (error) {
     console.error('Failed to load prompts:', error)
     showToastMessage('marketError')
@@ -774,6 +797,7 @@ const copyPrompt = async (text) => {
 }
 
 // 显示提示消息
+let toastTimer
 const showToastMessage = (messageKey, params = {}) => {
   let message = t.value(`toast.${messageKey}`)
   for (const [key, value] of Object.entries(params)) {
@@ -782,18 +806,14 @@ const showToastMessage = (messageKey, params = {}) => {
   toastMessage.value = message
   showToast.value = true
 
-  setTimeout(() => {
-    showToast.value = false
-  }, 2000)
+  clearTimeout(toastTimer)
+  toastTimer = setTimeout(() => { showToast.value = false }, 2000)
 }
 
 // 导出选中的prompts
 const exportSelected = () => {
   try {
-    const exportData = simpleExportMode.value
-      ? selectedPrompts.value.map(item => item.text)
-      : selectedPrompts.value.map(p => personal.value ? snapshot.value[p.index] : publicRecord(p))
-    
+    const exportData = selectedPrompts.value.map(p => personal.value ? snapshot.value[p.index] : featuredCopy(p))
     const dataStr = JSON.stringify(exportData, null, 2)
     const dataBlob = new Blob([dataStr], { type: 'application/json' })
     const url = URL.createObjectURL(dataBlob)
@@ -802,7 +822,7 @@ const exportSelected = () => {
     const dateStr = today.getFullYear() +
       ('0' + (today.getMonth() + 1)).slice(-2) +
       ('0' + today.getDate()).slice(-2)
-    const fileName = `awesome_prompts_${dateStr}${simpleExportMode.value ? '_simple' : ''}.json`
+    const fileName = `awesome_prompts_${dateStr}.json`
 
     const link = document.createElement('a')
     link.href = url
@@ -810,7 +830,7 @@ const exportSelected = () => {
     document.body.appendChild(link)
     link.click()
     document.body.removeChild(link)
-    URL.revokeObjectURL(url)
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
     closeModal()
 
     showToastMessage('exported', { count: selectedPrompts.value.length })
@@ -855,7 +875,8 @@ watch(darkMode, (newValue) => {
 }, { immediate: true })
 
 // 添加新函数：切换提示词选择
-const isSelected = prompt => selectedPrompts.value.some(p => p.index === prompt.index)
+const selectedIndexes = computed(() => new Set(selectedPrompts.value.map(p => p.index)))
+const isSelected = prompt => selectedIndexes.value.has(prompt.index)
 const togglePromptSelection = (prompt) => {
   if (isSelected(prompt)) {
     selectedPrompts.value = selectedPrompts.value.filter(p => p.index !== prompt.index)
@@ -864,18 +885,15 @@ const togglePromptSelection = (prompt) => {
   }
 }
 
-// 显示已选提示词模态框
-const showSelectedPrompts = () => {
-  showModal.value = true
-  // 禁止背景滚动
-  document.body.style.overflow = 'hidden'
+async function showSelectedPrompts() {
+  reviewing.value = true
+  await nextTick()
+  if (reviewing.value) reviewDialog.value.showModal()
 }
 
-// 关闭模态框
-const closeModal = () => {
-  showModal.value = false
-  // 恢复背景滚动
-  document.body.style.overflow = 'auto'
+function closeModal() {
+  reviewDialog.value?.close()
+  reviewing.value = false
 }
 
 // 从已选列表中移除提示词
@@ -885,9 +903,8 @@ const removeSelectedPrompt = (prompt) => {
 
 // 清空所有已选提示词
 const clearSelected = () => {
-  selectedPrompts.value = []
   closeModal()
-
+  selectedPrompts.value = []
 }
 </script>
 
@@ -971,37 +988,6 @@ body.dark-theme {
   color: var(--text-color);
   min-height: 100vh;
   transition: background-color 0.2s ease;
-}
-
-.export-btn {
-  background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
-  color: white;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: 500;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  transition: transform 0.2s, box-shadow 0.2s;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-
-.export-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
-}
-
-.export-btn:disabled {
-  background: #6c757d;
-  cursor: not-allowed;
-  transform: none;
-  box-shadow: none;
-}
-
-.export-icon {
-  font-size: 18px;
 }
 
 /* 搜索框 */
@@ -1530,20 +1516,19 @@ body.dark-theme {
   }
 }
 
+body:has(dialog[open]) { overflow: hidden; }
 .modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.5);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 1000;
-  backdrop-filter: blur(5px);
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
 }
-
+.modal-overlay[open] { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; }
+.modal-overlay::backdrop { background: #10182880; }
 .modal-container {
   background-color: var(--card-bg);
   border-radius: 16px;
@@ -1642,6 +1627,9 @@ body.dark-theme {
 }
 
 .selected-prompt-header {
+  gap: 6px;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1664,6 +1652,8 @@ body.dark-theme {
 }
 
 .selected-prompt-content {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   padding: 10px;
   background-color: rgba(0, 0, 0, 0.03);
   border-radius: 6px;
@@ -1701,28 +1691,22 @@ body.dark-theme {
   border-color: var(--border-dark-color);
 }
 
-.export-options {
-  display: flex;
+.easy-prompt-link {
+  display: inline-flex;
   align-items: center;
-  gap: 15px;
+  gap: 7px;
+  color: var(--text-secondary);
+  font: 600 13px system-ui;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
-.simple-mode-label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--text-color);
-  font-size: 14px;
-  cursor: pointer;
-}
+.easy-prompt-link:hover { color: var(--ink); }
 
 .modal-actions {
   display: flex;
+  margin-left: auto;
   gap: 10px;
-}
-
-.dark-mode .simple-mode-label {
-  color: var(--text-dark-color);
 }
 
 .clear-btn {
@@ -1767,11 +1751,7 @@ body.dark-theme {
 @media (max-width: 768px) {
 
 
-  .export-btn {
-    flex: 1;
-    justify-content: center;
-    margin-right: 0;
-  }
+
 
   .modal-container {
     width: 95%;

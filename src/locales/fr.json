@@ -12,6 +12,7 @@
     "note": "Ce lien ouvre le catalogue public. Aucun prompt privé ni jeton n’est inclus."
   },
   "organize": {
+    "editPrompt": "Modifier le prompt",
     "anyPin": "Tous les statuts",
     "edit": "Catégorie et tags",
     "short": "Classer",
@@ -53,10 +54,8 @@
     "edit": "Modifier la proposition",
     "preview": "Vérifier le contenu public",
     "title": "Titre",
-    "category": "Catégorie",
-    "tags": "Tags (espaces ou virgules)",
     "text": "Prompt",
-    "hint": "Vous modifiez une copie. Le dépôt, le jeton, les tags privés et l’épinglage sont exclus.",
+    "hint": "Un seul ticket public regroupe les prompts, chacun avec sa catégorie et ses tags. Utilisez × pour les retirer de cette copie sans modifier votre bibliothèque.",
     "warning": "Votre nom GitHub et l’issue seront publics immédiatement, même pendant l’examen. Seuls les prompts acceptés et ajoutés par l’équipe seront publiés au catalogue.",
     "consent": "J’ai vérifié l’absence de données sensibles et j’accepte la publication.",
     "cancel": "Annuler",
@@ -78,6 +77,7 @@
     "mine": "Mes prompts",
     "title": "Connecter un dépôt Easy Prompt",
     "help": "Activez la synchronisation Easy Prompt et limitez le jeton à la lecture de ce dépôt privé. Les identifiants restent dans localStorage, accessible aux scripts de même origine. Utilisez un site et un appareil de confiance.",
+    "connecting": "Connexion à GitHub…",
     "connect": "Enregistrer et connecter",
     "refresh": "Actualiser",
     "disconnect": "Déconnecter",
@@ -125,10 +125,10 @@
     "noSelected": "Aucune sélection",
     "remove": "Retirer",
     "clearAll": "Désélectionner",
-    "export": "Exporter la sélection",
-    "simpleMode": "Texte seul"
+    "export": "Exporter la sélection"
   },
   "toast": {
+    "promptSaved": "Prompt enregistré dans votre bibliothèque privée",
     "added": "Ajouts hors doublons : {count}",
     "exists": "Déjà dans votre bibliothèque",
     "organized": "Catégorie et tags enregistrés",

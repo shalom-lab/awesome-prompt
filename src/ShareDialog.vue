@@ -6,17 +6,20 @@
       <template v-if="!preview">
         <p>{{ labels.hint }}</p>
         <label>{{ labels.title }}<input v-model="title" required maxlength="80" pattern=".*\S.*" autofocus></label>
-        <label>{{ labels.category }}<input v-model="category" required maxlength="40" pattern=".*\S.*" list="categories"></label>
-        <datalist id="categories"><option v-for="item in categories" :key="item" :value="item" /></datalist>
-        <label>{{ labels.tags }}<input v-model="tagInput" maxlength="160"></label>
-        <label v-for="(_, i) in content" :key="i">
-          {{ labels.text }} {{ content.length > 1 ? i + 1 : '' }}
-          <textarea v-model="content[i]" required :rows="content.length > 1 ? 3 : 6"></textarea>
-        </label>
+        <section v-for="(item, i) in content" :key="i" class="entry">
+          <label :for="'submission-' + i">{{ labels.text }} {{ content.length > 1 ? i + 1 : '' }}</label>
+          <div v-if="item.category || item.tags.length" class="metadata">
+            <button v-if="item.category" type="button" class="category" :aria-label="removeLabel + ' ' + item.category"
+              @click="item.category = ''">{{ item.category }} <span aria-hidden="true">×</span></button>
+            <button v-for="(tag, j) in item.tags" :key="tag" type="button" :aria-label="removeLabel + ' ' + tag"
+              @click="item.tags.splice(j, 1)">#{{ tag }} <span aria-hidden="true">×</span></button>
+          </div>
+          <textarea :id="'submission-' + i" v-model="item.text" required :rows="content.length > 1 ? 3 : 6"></textarea>
+        </section>
         <p v-if="body.length > 60000" role="alert">{{ labels.tooLong }}</p>
         <footer>
           <button type="button" @click="dialog.close()">{{ labels.cancel }}</button>
-          <button class="primary" :disabled="content.some(item => !item.trim()) || body.length > 60000">{{ labels.next }}</button>
+          <button class="primary" :disabled="content.some(item => !item.text.trim()) || body.length > 60000">{{ labels.next }}</button>
         </footer>
       </template>
       <template v-else>
@@ -38,21 +41,17 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
 
-const props = defineProps({ texts: Array, labels: Object, categories: Array })
+const props = defineProps({ records: Array, labels: Object, removeLabel: String })
 defineEmits(['close'])
 const dialog = ref(null)
 const title = ref('')
-const category = ref('')
-const content = ref([...props.texts])
-const tagInput = ref('')
+const content = ref(props.records.map(({ text, category, tags }) => ({ text, category, tags: [...tags] })))
 const preview = ref(false)
 const accepted = ref(false)
 const copyState = ref('')
 const subject = computed(() => '[Prompt] ' + title.value.trim())
 const body = computed(() => {
-  const tags = [...new Set(tagInput.value.split(/[\s,，]+/u).map(k => k.trim()).filter(Boolean))]
-  const records = content.value.map(text => ({ text, category: category.value.trim(), tags }))
-  const record = records.length === 1 ? records[0] : records
+  const record = content.value.length === 1 ? content.value[0] : content.value
   return '    ' + JSON.stringify(record, null, 2).replaceAll('\n', '\n    ')
 })
 const endpoint = 'https://github.com/shalom-lab/awesome-prompt/issues/new?'
@@ -107,6 +106,12 @@ input:not([type=checkbox]), textarea, pre {
   background: var(--bg-color);
   resize: vertical;
 }
+.entry + .entry { border-top: 1px solid var(--border-color); margin-top: 16px; }
+.metadata { display: flex; flex-wrap: wrap; gap: 6px; margin: 7px 0; }
+.metadata button { padding: 4px 8px; font: 500 12px/1.4 system-ui; border-radius: 6px; background: var(--bg-color); color: var(--text-secondary); overflow-wrap: anywhere; }
+.metadata .category { background: var(--tint); color: var(--ink); font-weight: 600; }
+.metadata span { margin-left: 3px; }
+.metadata button:hover { box-shadow: inset 0 0 0 1px currentColor; }
 pre { white-space: pre-wrap; max-height: 28vh; overflow: auto; font-family: monospace; }
 .notice { border-left: 3px solid #d2911f; padding: 10px; background: #f7ac241a; color: inherit; }
 .consent { display: flex; align-items: start; gap: 8px; }

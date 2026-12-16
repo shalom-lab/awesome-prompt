@@ -12,6 +12,7 @@
     "note": "This link opens Featured Prompts. Private prompts and tokens are excluded."
   },
   "organize": {
+    "editPrompt": "Edit prompt",
     "anyPin": "All pin states",
     "edit": "Category & tags",
     "short": "Categorize",
@@ -53,10 +54,8 @@
     "edit": "Edit submission",
     "preview": "Review public content",
     "title": "Submission title",
-    "category": "Category",
-    "tags": "Tags (space or comma separated)",
     "text": "Prompt",
-    "hint": "Edit a copy. Your repository, token, private tags and pin status are excluded.",
+    "hint": "One public Issue includes all selected prompts, each with its own category and tags. Use × to remove sensitive labels from this copy. Your library stays unchanged.",
     "warning": "Your GitHub username and issue will be public immediately, even during review. Only accepted entries added by a maintainer appear in Featured Prompts.",
     "consent": "I checked for sensitive information and agree to share this publicly.",
     "cancel": "Cancel",
@@ -78,6 +77,7 @@
     "mine": "My prompts",
     "title": "Connect your Easy Prompt repository",
     "help": "Enable sync in Easy Prompt first. Use a read-only token scoped to this private repository. Credentials persist in localStorage and are accessible to same-origin scripts. Use only trusted sites and devices.",
+    "connecting": "Connecting to GitHub…",
     "connect": "Save and connect",
     "refresh": "Refresh",
     "disconnect": "Disconnect",
@@ -125,10 +125,10 @@
     "noSelected": "No prompts selected",
     "remove": "Remove",
     "clearAll": "Clear All",
-    "export": "Export selected",
-    "simpleMode": "Simple Mode (Export prompt text only)"
+    "export": "Export selected"
   },
   "toast": {
+    "promptSaved": "Prompt saved to your private library",
     "added": "Added {count} · Duplicates skipped",
     "exists": "Already in your library",
     "organized": "Category and tags saved",

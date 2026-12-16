@@ -12,6 +12,7 @@
     "note": "仅分享精选提示词，不含私有内容或令牌。"
   },
   "organize": {
+    "editPrompt": "编辑提示词",
     "anyPin": "全部状态",
     "edit": "分类与标签",
     "short": "加入分类",
@@ -53,10 +54,8 @@
     "edit": "编辑投稿",
     "preview": "确认公开内容",
     "title": "投稿标题",
-    "category": "分类",
-    "tags": "标签（空格或逗号分隔）",
     "text": "提示词正文",
-    "hint": "这里只编辑投稿副本。私有仓库地址、Token、私有标签和钉住状态不会附加到投稿。",
+    "hint": "多条提示词会合并到一个公开 Issue，每条保留自己的分类和标签。点击 × 可从投稿副本中移除敏感信息，不影响私有库。",
     "warning": "GitHub Issue 创建后立即公开，任何人都能看到内容和你的 GitHub 用户名。审核通过并收录后才会出现在精选提示词。",
     "consent": "我已检查内容，确认没有敏感信息，并同意公开分享。",
     "cancel": "取消",
@@ -78,6 +77,7 @@
     "mine": "我的提示词",
     "title": "连接 Easy Prompt 私有仓库",
     "help": "先在 Easy Prompt 开启同步。建议使用仅限该私有仓库的只读 Token。凭据保存在此浏览器的 localStorage，同源脚本可读取，请只在可信设备和站点上使用。",
+    "connecting": "正在连接 GitHub…",
     "connect": "保存并连接",
     "refresh": "刷新",
     "disconnect": "断开连接",
@@ -125,10 +125,10 @@
     "noSelected": "暂无已选择的提示词",
     "remove": "移除",
     "clearAll": "取消选择",
-    "export": "导出所选",
-    "simpleMode": "简单模式（仅导出提示词文本）"
+    "export": "导出所选"
   },
   "toast": {
+    "promptSaved": "提示词已保存到私有库",
     "added": "已添加 {count} 条，自动跳过重复项",
     "exists": "所选提示词已在库中",
     "organized": "分类与标签已保存",

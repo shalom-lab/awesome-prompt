@@ -12,6 +12,7 @@
     "note": "El enlace abre el catálogo público. No incluye prompts privados ni tokens."
   },
   "organize": {
+    "editPrompt": "Editar prompt",
     "anyPin": "Todos los estados",
     "edit": "Categoría y etiquetas",
     "short": "Clasificar",
@@ -53,10 +54,8 @@
     "edit": "Editar propuesta",
     "preview": "Revisar contenido público",
     "title": "Título",
-    "category": "Categoría",
-    "tags": "Etiquetas (espacios o comas)",
     "text": "Prompt",
-    "hint": "Editas una copia. Se excluyen el repositorio, el token, las etiquetas privadas y el estado de fijación.",
+    "hint": "Cada prompt conserva su categoría y etiquetas en una única propuesta pública de GitHub. Usa × para quitarlas solo de esta copia.",
     "warning": "Tu nombre de GitHub y la incidencia serán públicos de inmediato, incluso durante la revisión. Solo aparecerán en el catálogo las propuestas aceptadas y añadidas por el equipo.",
     "consent": "He comprobado que no hay información sensible y acepto la publicación.",
     "cancel": "Cancelar",
@@ -78,6 +77,7 @@
     "mine": "Mis prompts",
     "title": "Conecta tu repositorio de Easy Prompt",
     "help": "Activa la sincronización en Easy Prompt. Usa un token de lectura limitado a este repositorio privado. Las credenciales se guardan en localStorage y los scripts del mismo origen pueden leerlas. Usa sitios y dispositivos de confianza.",
+    "connecting": "Conectando con GitHub…",
     "connect": "Guardar y conectar",
     "refresh": "Actualizar",
     "disconnect": "Desconectar",
@@ -125,10 +125,10 @@
     "noSelected": "Sin selección",
     "remove": "Quitar",
     "clearAll": "Deseleccionar",
-    "export": "Exportar selección",
-    "simpleMode": "Solo texto"
+    "export": "Exportar selección"
   },
   "toast": {
+    "promptSaved": "Prompt guardado en tu biblioteca privada",
     "added": "Añadidos sin duplicados: {count}",
     "exists": "Ya están en tu biblioteca",
     "organized": "Categoría y etiquetas guardadas",
