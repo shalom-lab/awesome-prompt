@@ -20,7 +20,7 @@
 
 ## 🚀 Try your first prompt
 
-1. Open [Featured Prompts](https://shalom-lab.github.io/awesome-prompt/). No sign-in required.
+1. Open [Featured Prompts](https://shalom-lab.github.io/awesome-prompt/). No sign-in required. Switch between grid and list beside the category filters. Your browser remembers the view.
 2. Search by text, category or tag. Click a card’s text to copy the full prompt.
 3. Select one or more prompts and choose **Add to my library**. Confirm your private repository and use a token with Contents write access. The dialog uses new credentials once. Identical text is skipped, preserving your edits. New copies start unpinned and unstarred. Manage stars, categories and tags in **My prompts**.
 
@@ -88,7 +88,7 @@ The private file and full extension backups use this record format.
 ## 🗂️ Organize your prompts
 
 - **Favorites** mark prompts you use often. **Pins** control the extension’s insertion menu and can only be changed in Easy Prompt. Combine both filters.
-- Choose **Edit prompt** on a private card to edit its text, category and tags. **Save** updates that record in your private repository. Public submission requires a separate **Share** action. For multiple cards, select **Categorize** in the bottom bar. Each prompt has one category. Checked fields replace previous values.
+- Hover or focus a private prompt and choose the **Edit prompt** pencil (always visible on touchscreens) to edit its text, category and tags. **Save** updates that record in your private repository. Public submission requires a separate **Share** action. For multiple cards, select **Categorize** in the bottom bar. Each prompt has one category. Checked fields replace previous values.
 - **Export** keeps full records. Click the selected count to review all entries, including hidden results.
 
 <details>

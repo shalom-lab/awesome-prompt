@@ -102,29 +102,39 @@
     </section>
     <p v-if="personal && failure" class="library-error" role="alert">{{ failure }}</p>
 
-    <!-- 类别 Tab 导航 -->
-    <div class="category-tabs">
-      <select v-if="personal" v-model="pinScope" class="pin-scope" :aria-label="t('organize.anyPin')">
-        <option value="all">{{ t('organize.anyPin') }}</option>
-        <option value="pinned">{{ t('library.pinned') }}</option>
-        <option value="unpinned">{{ t('library.unpinned') }}</option>
-      </select>
-      <button class="tab-btn tab-btn-all" :class="{ active: selectedCategories.length === 0 }"
-        @click="selectedCategories = []">
-        {{ t('categories.all') }}
-      </button>
-      <button v-if="personal" class="tab-btn favorites-filter" :aria-pressed="favoritesOnly" @click="favoritesOnly = !favoritesOnly">
-        <StarIcon /> {{ t('stars.label') }} <span>{{ favoriteCount }}</span>
-      </button>
-      <button v-for="category in visibleCategories" :key="category" class="tab-btn mapped" :style="categoryColor(category)" :class="{
-        active: selectedCategories.includes(category)
-      }" @click="toggleCategory(category)">
-        {{ category || t('organize.empty') }}
-        <span class="tab-count">{{ getCategoryCount(category) }}</span>
-      </button>
-      <button v-if="expanded || uniqueCategories.length > visibleCategories.length" class="tab-btn more" @click="expanded = !expanded" :aria-expanded="expanded">
-        {{ expanded ? t('library.less') : '+' + (uniqueCategories.length - visibleCategories.length) + ' ' + t('library.more') }}
-      </button>
+    <div class="browse-bar">
+      <div class="category-tabs">
+        <select v-if="personal" v-model="pinScope" class="pin-scope" :aria-label="t('organize.anyPin')">
+          <option value="all">{{ t('organize.anyPin') }}</option>
+          <option value="pinned">{{ t('library.pinned') }}</option>
+          <option value="unpinned">{{ t('library.unpinned') }}</option>
+        </select>
+        <button class="tab-btn tab-btn-all" :class="{ active: selectedCategories.length === 0 }"
+          @click="selectedCategories = []">
+          {{ t('categories.all') }}
+        </button>
+        <button v-if="personal" class="tab-btn favorites-filter" :aria-pressed="favoritesOnly" @click="favoritesOnly = !favoritesOnly">
+          <StarIcon /> {{ t('stars.label') }} <span>{{ favoriteCount }}</span>
+        </button>
+        <button v-for="category in visibleCategories" :key="category" class="tab-btn mapped" :style="categoryColor(category)" :class="{
+          active: selectedCategories.includes(category)
+        }" @click="toggleCategory(category)">
+          {{ category || t('organize.empty') }}
+          <span class="tab-count">{{ getCategoryCount(category) }}</span>
+        </button>
+        <button v-if="expanded || uniqueCategories.length > visibleCategories.length" class="tab-btn more" @click="expanded = !expanded" :aria-expanded="expanded">
+          {{ expanded ? t('library.less') : '+' + (uniqueCategories.length - visibleCategories.length) + ' ' + t('library.more') }}
+        </button>
+      </div>
+      <div class="view-switch">
+        <button v-for="mode in ['grid', 'list']" :key="mode" :aria-pressed="layout === mode"
+          :title="t('library.' + mode)" :aria-label="t('library.' + mode)" @click="layout = mode">
+          <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path v-if="mode === 'grid'" d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>
+            <path v-else d="M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11"/>
+          </svg>
+        </button>
+      </div>
     </div>
 
     <div class="main-content" :class="{ personal: personal && !uniqueTags.length }">
@@ -153,24 +163,34 @@
         </div>
       </aside>
 
-      <main class="prompt-list">
+      <main class="prompt-list" :class="{ 'list-view': layout === 'list' }">
         <transition-group name="prompt-fade">
           <div v-for="prompt in filteredPrompts" :key="prompt.index" class="prompt-card" :class="{ chosen: isSelected(prompt) }">
             <div class="prompt-header" @click="togglePromptSelection(prompt)">
-              <label class="select-container" @click.stop>
-                <input type="checkbox" :aria-label="prompt.text.slice(0, 60)" :checked="isSelected(prompt)" @change="togglePromptSelection(prompt)" @click.stop>
-                <span class="select-checkmark"></span>
-              </label>
-              <button v-if="personal" class="star-action" :disabled="busy" :aria-pressed="isFavorite(prompt)" @click.stop="toggleFavorite(prompt)"
-                :title="t(isFavorite(prompt) ? 'stars.remove' : 'stars.add')" :aria-label="t(isFavorite(prompt) ? 'stars.remove' : 'stars.add')">
-                <StarIcon />
-              </button>
-              <button class="copy-action" @click.stop="copyPrompt(prompt.text)" :title="t('prompts.copyHint')" :aria-label="t('prompts.copyHint')">
-                <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg>
-              </button>
               <span class="category-tag" :style="categoryColor(prompt.category)">
                 {{ prompt.category || t('organize.empty') }}
               </span>
+              <div class="row-tools">
+                <div v-if="personal && !selectedPrompts.length" class="card-actions">
+                  <button :disabled="busy" :aria-label="t('organize.editPrompt')" :title="t('organize.editPrompt')" @click.stop="openEditor([prompt])">
+                    <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 12-12a2.83 2.83 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></svg>
+                  </button>
+                  <button :disabled="busy" :aria-label="t('batch.share')" :title="t('batch.share')" @click.stop="openSubmission([prompt])">
+                    <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10.5 6-4m-6 7 6 4"/></svg>
+                  </button>
+                </div>
+                <button class="copy-action" @click.stop="copyPrompt(prompt.text)" :title="t('prompts.copyHint')" :aria-label="t('prompts.copyHint')">
+                  <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg>
+                </button>
+                <button v-if="personal" class="star-action" :disabled="busy" :aria-pressed="isFavorite(prompt)" @click.stop="toggleFavorite(prompt)"
+                  :title="t(isFavorite(prompt) ? 'stars.remove' : 'stars.add')" :aria-label="t(isFavorite(prompt) ? 'stars.remove' : 'stars.add')">
+                  <StarIcon />
+                </button>
+                <label class="select-container" @click.stop>
+                  <input type="checkbox" :aria-label="prompt.text.slice(0, 60)" :checked="isSelected(prompt)" @change="togglePromptSelection(prompt)" @click.stop>
+                  <span class="select-checkmark"></span>
+                </label>
+              </div>
             </div>
             <PromptText :text="prompt.text" :labels="messages[currentLang].prompts" @copy="copyPrompt(prompt.text)" />
             <div v-if="prompt.tags.length" class="prompt-keywords">
@@ -178,10 +198,6 @@
                 @click="toggleTag(keyword)">
                 {{ keyword }}
               </button>
-            </div>
-            <div v-if="personal && !selectedPrompts.length" class="card-actions">
-              <button class="share-button" :disabled="busy" @click="openEditor([prompt])">{{ t('organize.editPrompt') }}</button>
-              <button class="share-button" :disabled="busy" @click="openSubmission([prompt])">{{ t('batch.share') }} ↗</button>
             </div>
           </div>
         </transition-group>
@@ -352,6 +368,14 @@ import { featuredCopy, publicRecord, addFromMarket, readSnapshot, changeFavorite
 
 
 const brandUrl = import.meta.env.BASE_URL + 'logo.svg'
+const layout = ref('grid')
+try {
+  if (localStorage.getItem('awesome.layout') === 'list') layout.value = 'list'
+} catch { /* Storage may be disabled. */ }
+watch(layout, mode => {
+  try { localStorage.setItem('awesome.layout', mode) } catch { /* In-memory preference only. */ }
+})
+
 const market = ref([])
 const favoritesOnly = ref(false)
 const addDialog = ref(null)

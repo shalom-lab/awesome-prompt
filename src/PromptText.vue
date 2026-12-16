@@ -31,7 +31,7 @@ watch(() => props.text, () => {
 <style scoped>
 .excerpt { flex: 1; margin: 14px 0 18px; }
 .excerpt .prompt-content { margin: 0; max-height: none; overflow: hidden; }
-.excerpt .prompt-content:not(.expanded) { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; }
+.excerpt .prompt-content:not(.expanded) { display: -webkit-box; -webkit-line-clamp: var(--preview-lines, 5); -webkit-box-orient: vertical; }
 .excerpt button { padding: 0; background: none; border: none; color: var(--ink); font: 500 13px system-ui; cursor: pointer; display: flex; align-items: center; gap: 4px; margin-top: 6px; }
 .excerpt svg { width: 14px; }
 .excerpt button[aria-expanded=true] svg { transform: rotate(180deg); }

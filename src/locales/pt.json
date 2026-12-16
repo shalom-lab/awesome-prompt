@@ -70,6 +70,8 @@
     "tooLong": "Encurte o prompt."
   },
   "library": {
+    "grid": "Visualização em grade",
+    "list": "Visualização em lista",
     "add": "Adicionar à biblioteca",
     "more": "mais",
     "less": "Menos",

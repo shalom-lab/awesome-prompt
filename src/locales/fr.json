@@ -70,6 +70,8 @@
     "tooLong": "Raccourcissez le prompt."
   },
   "library": {
+    "grid": "Vue en grille",
+    "list": "Vue en liste",
     "add": "Ajouter à ma bibliothèque",
     "more": "autres",
     "less": "Réduire",
