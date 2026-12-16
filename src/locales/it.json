@@ -54,7 +54,7 @@
     "preview": "Verifica contenuto pubblico",
     "title": "Titolo",
     "category": "Categoria",
-    "keywords": "Tag (spazi o virgole)",
+    "tags": "Tag (spazi o virgole)",
     "text": "Prompt",
     "hint": "Modifichi una copia. Il repository, il token, i tag privati e lo stato di fissaggio non sono inclusi.",
     "warning": "Il tuo nome GitHub e la segnalazione saranno pubblici da subito, anche durante la revisione. Solo le proposte approvate e aggiunte dal team appariranno nel catalogo.",
@@ -71,9 +71,10 @@
     "tooLong": "Accorcia il prompt."
   },
   "library": {
+    "add": "Aggiungi alla raccolta",
     "more": "altre",
     "less": "Riduci",
-    "market": "Catalogo",
+    "market": "Prompt in evidenza",
     "mine": "I miei prompt",
     "title": "Collega il repository di Easy Prompt",
     "help": "Attiva la sincronizzazione in Easy Prompt e usa un token di lettura limitato al repository privato. Le credenziali restano in localStorage e sono accessibili agli script della stessa origine. Usa solo siti e dispositivi fidati.",
@@ -109,8 +110,8 @@
     "all": "Tutti"
   },
   "filters": {
-    "keywords": "Filtra per tag",
-    "searchKeywords": "Cerca tag…",
+    "tags": "Filtra per tag",
+    "searchTags": "Cerca tag…",
     "showMore": "Altri tag"
   },
   "prompts": {
@@ -128,6 +129,8 @@
     "simpleMode": "Solo testo"
   },
   "toast": {
+    "added": "Aggiunti senza duplicati: {count}",
+    "exists": "Già nella raccolta",
     "organized": "Categoria e tag salvati",
     "cleared": "Selezione rimossa",
     "marketError": "Catalogo non disponibile. Aggiorna la pagina.",

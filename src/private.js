@@ -21,7 +21,13 @@ export function repositoryName(repo) {
   return match[1]
 }
 
-async function readFile(repo, token, signal) {
+export function publicRecord({ text, category, tags }) {
+  if (typeof category !== 'string' || !Array.isArray(tags)) throw new Error('format')
+  const item = privateRecord({ text, category, tags, pinned: false })
+  return { text: item.text, category: item.category, tags: item.tags }
+}
+
+async function readFile(repo, token, signal, allowCreate = false) {
   if (!token.trim()) throw new Error('invalid')
   const base = 'https://api.github.com/repos/' + repositoryName(repo)
   async function get(path) {
@@ -33,12 +39,19 @@ async function readFile(repo, token, signal) {
     return response.json()
   }
   if ((await get('')).private !== true) throw new Error('private')
-  const file = await get('/contents/easy-prompts-data/prompts.json')
+  let file
+  try {
+    file = await get('/contents/easy-prompts-data/prompts.json')
+  } catch (error) {
+    if (allowCreate && error.message === '404') return { data: [], base }
+    throw error
+  }
   if (!file.sha || file.encoding !== 'base64' || file.type !== 'file') throw new Error('format')
   const bytes = Uint8Array.from(atob(file.content), c => c.charCodeAt(0))
   const data = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes))
   if (!Array.isArray(data)) throw new Error('format')
-  return { data: data.map(privateRecord), sha: file.sha, base }
+  const records = data.map(privateRecord)
+  return { data: allowCreate ? data : records, sha: file.sha, base }
 }
 
 export async function readSnapshot(repo, token, signal) {
@@ -70,12 +83,32 @@ async function changeRecords(repo, token, expectedSha, indexes, patch) {
     if (!selected.has(i)) return item
     return privateRecord({ ...item, ...patch })
   }) : data.filter((_, i) => !selected.has(i))
+  return writeRecords(base, token, signal, sha, kept, patch ? 'Update prompt metadata' : 'Remove selected prompts')
+}
+
+export async function addFromMarket(repo, token, items) {
+  const signal = AbortSignal.timeout(25000)
+  const { data, sha, base } = await readFile(repo, token, signal, true)
+  const seen = new Set(data.map(item => item.text))
+  const original = data.length
+  for (const item of items) {
+    const record = publicRecord(item)
+    if (seen.has(record.text)) continue
+    seen.add(record.text)
+    data.push(privateRecord({ ...record, pinned: false, favorite: false }))
+  }
+  const added = data.length - original
+  if (added) await writeRecords(base, token, signal, sha, data, 'Add prompts from the public catalog')
+  return added
+}
+
+async function writeRecords(base, token, signal, sha, kept, message) {
   const bytes = new TextEncoder().encode(JSON.stringify(kept, null, 2) + '\n')
   if (bytes.length > 1000000) throw new Error('format')
   const response = await fetch(base + '/contents/easy-prompts-data/prompts.json', {
     method: 'PUT', credentials: 'omit', redirect: 'error', signal,
     headers: { Authorization: 'Bearer ' + token.trim(), 'Content-Type': 'application/json' },
-    body: JSON.stringify({ sha, message: patch ? 'Update prompt metadata' : 'Remove selected prompts', content: btoa(Array.from(bytes, b => String.fromCharCode(b)).join('')) })
+    body: JSON.stringify({ sha, message, content: btoa(Array.from(bytes, b => String.fromCharCode(b)).join('')) })
   })
   if (!response.ok) throw new Error(String(response.status))
   return (await response.json()).content.sha

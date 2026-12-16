@@ -54,7 +54,7 @@
     "preview": "Veröffentlichung prüfen",
     "title": "Titel",
     "category": "Kategorie",
-    "keywords": "Tags (Leerzeichen oder Komma)",
+    "tags": "Tags (Leerzeichen oder Komma)",
     "text": "Prompt",
     "hint": "Sie bearbeiten eine Kopie. Repository, Token, private Tags und Markierungen bleiben privat.",
     "warning": "Ihr GitHub-Name und das Issue sind sofort öffentlich, auch während der Prüfung. Nur genehmigte und vom Team hinzugefügte Beiträge erscheinen im Katalog.",
@@ -71,9 +71,10 @@
     "tooLong": "Bitte den Prompt kürzen."
   },
   "library": {
+    "add": "Zur Bibliothek hinzufügen",
     "more": "weitere",
     "less": "Weniger",
-    "market": "Katalog",
+    "market": "Ausgewählte Prompts",
     "mine": "Meine Prompts",
     "title": "Easy Prompt verbinden",
     "help": "Sync in Easy Prompt aktivieren und ein Lesetoken nur für dieses private Repository nutzen. Zugangsdaten bleiben im localStorage und sind für Skripte desselben Ursprungs lesbar. Nur auf vertrauenswürdigen Geräten und Seiten nutzen.",
@@ -109,8 +110,8 @@
     "all": "Alle"
   },
   "filters": {
-    "keywords": "Nach Tags filtern",
-    "searchKeywords": "Tags suchen…",
+    "tags": "Nach Tags filtern",
+    "searchTags": "Tags suchen…",
     "showMore": "Mehr Tags"
   },
   "prompts": {
@@ -128,6 +129,8 @@
     "simpleMode": "Nur Text exportieren"
   },
   "toast": {
+    "added": "Hinzugefügt ohne Duplikate: {count}",
+    "exists": "Bereits in deiner Bibliothek",
     "organized": "Kategorie und Tags gespeichert",
     "cleared": "Auswahl aufgehoben",
     "marketError": "Katalog nicht verfügbar. Seite neu laden.",

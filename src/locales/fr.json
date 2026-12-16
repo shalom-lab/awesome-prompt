@@ -54,7 +54,7 @@
     "preview": "Vérifier le contenu public",
     "title": "Titre",
     "category": "Catégorie",
-    "keywords": "Tags (espaces ou virgules)",
+    "tags": "Tags (espaces ou virgules)",
     "text": "Prompt",
     "hint": "Vous modifiez une copie. Le dépôt, le jeton, les tags privés et l’épinglage sont exclus.",
     "warning": "Votre nom GitHub et l’issue seront publics immédiatement, même pendant l’examen. Seuls les prompts acceptés et ajoutés par l’équipe seront publiés au catalogue.",
@@ -71,9 +71,10 @@
     "tooLong": "Raccourcissez le prompt."
   },
   "library": {
+    "add": "Ajouter à ma bibliothèque",
     "more": "autres",
     "less": "Réduire",
-    "market": "Catalogue",
+    "market": "Prompts à la une",
     "mine": "Mes prompts",
     "title": "Connecter un dépôt Easy Prompt",
     "help": "Activez la synchronisation Easy Prompt et limitez le jeton à la lecture de ce dépôt privé. Les identifiants restent dans localStorage, accessible aux scripts de même origine. Utilisez un site et un appareil de confiance.",
@@ -109,8 +110,8 @@
     "all": "Tout"
   },
   "filters": {
-    "keywords": "Filtrer par tag",
-    "searchKeywords": "Rechercher un tag…",
+    "tags": "Filtrer par tag",
+    "searchTags": "Rechercher un tag…",
     "showMore": "Plus de tags"
   },
   "prompts": {
@@ -128,6 +129,8 @@
     "simpleMode": "Texte seul"
   },
   "toast": {
+    "added": "Ajouts hors doublons : {count}",
+    "exists": "Déjà dans votre bibliothèque",
     "organized": "Catégorie et tags enregistrés",
     "cleared": "Sélection effacée",
     "marketError": "Catalogue indisponible. Actualisez la page.",

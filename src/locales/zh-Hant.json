@@ -9,7 +9,7 @@
     "system": "透過系統分享",
     "close": "關閉",
     "error": "請手動複製連結",
-    "note": "連結只會開啟公開市集，不含私人資料庫內容或權杖。"
+    "note": "僅分享精選提示詞，不含私人內容或權杖。"
   },
   "organize": {
     "anyPin": "所有狀態",
@@ -48,16 +48,16 @@
     "review": "檢視選取的項目"
   },
   "share": {
-    "start": "投稿至公開市集",
+    "start": "投稿至精選提示詞",
     "mine": "我的投稿",
     "edit": "編輯投稿",
     "preview": "確認公開內容",
     "title": "投稿標題",
     "category": "分類",
-    "keywords": "標籤（以空格或逗號分隔）",
+    "tags": "標籤（以空格或逗號分隔）",
     "text": "提示詞內容",
     "hint": "只會編輯投稿副本。私人儲存庫網址、權杖、私人標籤與釘選狀態都不會附加到投稿中。",
-    "warning": "建立 GitHub Issue 後，內容和你的 GitHub 使用者名稱會立即公開，在審核期間也能被查看。通過審核並收錄後才會出現在市集。",
+    "warning": "建立 GitHub Issue 後，內容和你的 GitHub 使用者名稱會立即公開，在審核期間也能被查看。通過審核並收錄後才會出現在精選提示詞。",
     "consent": "我已確認內容不含敏感資訊，並同意公開分享。",
     "cancel": "取消",
     "next": "預覽投稿",
@@ -71,9 +71,10 @@
     "tooLong": "投稿內容過長，請縮短提示詞。"
   },
   "library": {
+    "add": "加入我的提示詞庫",
     "more": "分類",
     "less": "收合",
-    "market": "公開市集",
+    "market": "精選提示詞",
     "mine": "我的提示詞",
     "title": "連線至 Easy Prompt 私人儲存庫",
     "help": "請先在 Easy Prompt 啟用同步。建議使用僅能讀取該私人儲存庫的權杖。憑證儲存在瀏覽器的 localStorage，同源指令碼可讀取，請只在可信任的裝置與網站使用。",
@@ -109,8 +110,8 @@
     "all": "全部"
   },
   "filters": {
-    "keywords": "篩選標籤",
-    "searchKeywords": "搜尋標籤…",
+    "tags": "篩選標籤",
+    "searchTags": "搜尋標籤…",
     "showMore": "顯示更多標籤"
   },
   "prompts": {
@@ -128,9 +129,11 @@
     "simpleMode": "簡易模式（只匯出提示詞文字）"
   },
   "toast": {
+    "added": "已加入 {count} 筆，已略過重複項目",
+    "exists": "所選提示詞已在庫中",
     "organized": "已儲存分類與標籤",
     "cleared": "已取消選取",
-    "marketError": "無法載入市集，請重新整理頁面",
+    "marketError": "無法載入精選提示詞，請重新整理頁面",
     "copied": "已複製提示詞",
     "copyFailed": "複製失敗，請手動複製",
     "exported": "已匯出 {count} 則提示詞",

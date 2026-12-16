@@ -9,7 +9,7 @@
     "system": "Share via…",
     "close": "Close",
     "error": "Copy the link manually",
-    "note": "This link opens the public catalog. Private prompts and tokens are excluded."
+    "note": "This link opens Featured Prompts. Private prompts and tokens are excluded."
   },
   "organize": {
     "anyPin": "All pin states",
@@ -48,16 +48,16 @@
     "review": "Review selection"
   },
   "share": {
-    "start": "Submit to market",
+    "start": "Submit to Featured Prompts",
     "mine": "My submissions",
     "edit": "Edit submission",
     "preview": "Review public content",
     "title": "Submission title",
     "category": "Category",
-    "keywords": "Tags (space or comma separated)",
+    "tags": "Tags (space or comma separated)",
     "text": "Prompt",
     "hint": "Edit a copy. Your repository, token, private tags and pin status are excluded.",
-    "warning": "Your GitHub username and issue will be public immediately, even during review. Only accepted entries added by a maintainer appear in the market.",
+    "warning": "Your GitHub username and issue will be public immediately, even during review. Only accepted entries added by a maintainer appear in Featured Prompts.",
     "consent": "I checked for sensitive information and agree to share this publicly.",
     "cancel": "Cancel",
     "next": "Preview",
@@ -71,9 +71,10 @@
     "tooLong": "Submission too long. Shorten the prompt."
   },
   "library": {
+    "add": "Add to my library",
     "more": "more",
     "less": "Less",
-    "market": "Marketplace",
+    "market": "Featured Prompts",
     "mine": "My prompts",
     "title": "Connect your Easy Prompt repository",
     "help": "Enable sync in Easy Prompt first. Use a read-only token scoped to this private repository. Credentials persist in localStorage and are accessible to same-origin scripts. Use only trusted sites and devices.",
@@ -109,8 +110,8 @@
     "all": "All"
   },
   "filters": {
-    "keywords": "Filter by Tags",
-    "searchKeywords": "Search tags...",
+    "tags": "Filter by Tags",
+    "searchTags": "Search tags...",
     "showMore": "Show More Tags"
   },
   "prompts": {
@@ -128,9 +129,11 @@
     "simpleMode": "Simple Mode (Export prompt text only)"
   },
   "toast": {
+    "added": "Added {count} · Duplicates skipped",
+    "exists": "Already in your library",
     "organized": "Category and tags saved",
     "cleared": "Selection cleared",
-    "marketError": "Could not load the market. Refresh to retry.",
+    "marketError": "Could not load Featured Prompts. Refresh to retry.",
     "copied": "Prompt copied to clipboard",
     "copyFailed": "Copy failed, please copy manually",
     "exported": "Exported {count} prompts",

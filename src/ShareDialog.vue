@@ -8,7 +8,7 @@
         <label>{{ labels.title }}<input v-model="title" required maxlength="80" pattern=".*\S.*" autofocus></label>
         <label>{{ labels.category }}<input v-model="category" required maxlength="40" pattern=".*\S.*" list="categories"></label>
         <datalist id="categories"><option v-for="item in categories" :key="item" :value="item" /></datalist>
-        <label>{{ labels.keywords }}<input v-model="tags" maxlength="160"></label>
+        <label>{{ labels.tags }}<input v-model="tagInput" maxlength="160"></label>
         <label v-for="(_, i) in content" :key="i">
           {{ labels.text }} {{ content.length > 1 ? i + 1 : '' }}
           <textarea v-model="content[i]" required :rows="content.length > 1 ? 3 : 6"></textarea>
@@ -44,14 +44,14 @@ const dialog = ref(null)
 const title = ref('')
 const category = ref('')
 const content = ref([...props.texts])
-const tags = ref('')
+const tagInput = ref('')
 const preview = ref(false)
 const accepted = ref(false)
 const copyState = ref('')
 const subject = computed(() => '[Prompt] ' + title.value.trim())
 const body = computed(() => {
-  const keywords = [...new Set(tags.value.split(/[\s,，]+/u).map(k => k.trim()).filter(Boolean))]
-  const records = content.value.map(prompt => ({ prompt, category: category.value.trim(), keywords }))
+  const tags = [...new Set(tagInput.value.split(/[\s,，]+/u).map(k => k.trim()).filter(Boolean))]
+  const records = content.value.map(text => ({ text, category: category.value.trim(), tags }))
   const record = records.length === 1 ? records[0] : records
   return '    ' + JSON.stringify(record, null, 2).replaceAll('\n', '\n    ')
 })

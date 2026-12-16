@@ -54,7 +54,7 @@
     "preview": "Revisar contenido público",
     "title": "Título",
     "category": "Categoría",
-    "keywords": "Etiquetas (espacios o comas)",
+    "tags": "Etiquetas (espacios o comas)",
     "text": "Prompt",
     "hint": "Editas una copia. Se excluyen el repositorio, el token, las etiquetas privadas y el estado de fijación.",
     "warning": "Tu nombre de GitHub y la incidencia serán públicos de inmediato, incluso durante la revisión. Solo aparecerán en el catálogo las propuestas aceptadas y añadidas por el equipo.",
@@ -71,9 +71,10 @@
     "tooLong": "Acorta el prompt."
   },
   "library": {
+    "add": "Añadir a mi biblioteca",
     "more": "más",
     "less": "Menos",
-    "market": "Catálogo",
+    "market": "Prompts destacados",
     "mine": "Mis prompts",
     "title": "Conecta tu repositorio de Easy Prompt",
     "help": "Activa la sincronización en Easy Prompt. Usa un token de lectura limitado a este repositorio privado. Las credenciales se guardan en localStorage y los scripts del mismo origen pueden leerlas. Usa sitios y dispositivos de confianza.",
@@ -109,8 +110,8 @@
     "all": "Todos"
   },
   "filters": {
-    "keywords": "Filtrar por etiqueta",
-    "searchKeywords": "Buscar etiquetas…",
+    "tags": "Filtrar por etiqueta",
+    "searchTags": "Buscar etiquetas…",
     "showMore": "Más etiquetas"
   },
   "prompts": {
@@ -128,6 +129,8 @@
     "simpleMode": "Solo texto"
   },
   "toast": {
+    "added": "Añadidos sin duplicados: {count}",
+    "exists": "Ya están en tu biblioteca",
     "organized": "Categoría y etiquetas guardadas",
     "cleared": "Selección borrada",
     "marketError": "No se pudo cargar el catálogo. Actualiza la página.",

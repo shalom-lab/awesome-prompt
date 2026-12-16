@@ -447,3 +447,5 @@ button.keyword-tag { border: 0; font-family: inherit; overflow-wrap: anywhere; }
 .favorites-filter .line-icon { width: 15px; height: 15px; }
 .favorites-filter span { font-size: 12px; }
 .app-container .prompt-header { gap: 6px; }
+
+.add-market:hover { color: var(--ink); background: var(--tint); border-radius: 5px; }

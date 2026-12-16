@@ -54,7 +54,7 @@
     "preview": "Revisar conteúdo público",
     "title": "Título",
     "category": "Categoria",
-    "keywords": "Tags (espaços ou vírgulas)",
+    "tags": "Tags (espaços ou vírgulas)",
     "text": "Prompt",
     "hint": "Você edita uma cópia. O repositório, o token, as tags privadas e o estado de fixação ficam de fora.",
     "warning": "Seu nome no GitHub e a issue serão públicos imediatamente, mesmo durante a análise. Só entram no catálogo os envios aprovados e adicionados pela equipe.",
@@ -71,9 +71,10 @@
     "tooLong": "Encurte o prompt."
   },
   "library": {
+    "add": "Adicionar à biblioteca",
     "more": "mais",
     "less": "Menos",
-    "market": "Catálogo",
+    "market": "Prompts em destaque",
     "mine": "Meus prompts",
     "title": "Conecte seu repositório do Easy Prompt",
     "help": "Ative a sincronização no Easy Prompt e use um token de leitura restrito a este repositório privado. As credenciais ficam no localStorage e podem ser lidas por scripts da mesma origem. Use apenas sites e dispositivos confiáveis.",
@@ -109,8 +110,8 @@
     "all": "Todos"
   },
   "filters": {
-    "keywords": "Filtrar por tags",
-    "searchKeywords": "Buscar tags…",
+    "tags": "Filtrar por tags",
+    "searchTags": "Buscar tags…",
     "showMore": "Mais tags"
   },
   "prompts": {
@@ -128,6 +129,8 @@
     "simpleMode": "Apenas texto"
   },
   "toast": {
+    "added": "Adicionados sem duplicatas: {count}",
+    "exists": "Já estão na biblioteca",
     "organized": "Categoria e tags salvas",
     "cleared": "Seleção removida",
     "marketError": "Falha ao carregar o catálogo. Atualize a página.",

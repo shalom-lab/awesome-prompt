@@ -99,7 +99,7 @@
         @click="selectedCategories = []">
         {{ t('categories.all') }}
       </button>
-      <button class="tab-btn favorites-filter" :aria-pressed="favoritesOnly" @click="favoritesOnly = !favoritesOnly">
+      <button v-if="personal" class="tab-btn favorites-filter" :aria-pressed="favoritesOnly" @click="favoritesOnly = !favoritesOnly">
         <StarIcon /> {{ t('stars.label') }} <span>{{ favoriteCount }}</span>
       </button>
       <button v-for="category in visibleCategories" :key="category" class="tab-btn mapped" :style="categoryColor(category)" :class="{
@@ -113,26 +113,26 @@
       </button>
     </div>
 
-    <div class="main-content" :class="{ personal: personal && !uniqueKeywords.length }">
-      <aside v-if="!personal || uniqueKeywords.length" class="filters">
+    <div class="main-content" :class="{ personal: personal && !uniqueTags.length }">
+      <aside v-if="!personal || uniqueTags.length" class="filters">
         <button class="mobile-filter" @click="showFilters = !showFilters" :aria-expanded="showFilters">
-          {{ t('filters.keywords') }} · {{ selectedKeywords.length }} <span>{{ showFilters ? '−' : '+' }}</span>
+          {{ t('filters.tags') }} · {{ selectedTags.length }} <span>{{ showFilters ? '−' : '+' }}</span>
         </button>
         <div class="filter-section" :class="{ collapsed: !showFilters }">
-          <h3><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8Z"/></svg>{{ t('filters.keywords') }}</h3>
-          <button class="reset-tags" v-if="selectedKeywords.length" @click="selectedKeywords = []">{{ t('batch.cancel') }} ({{ selectedKeywords.length }})</button>
+          <h3><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8Z"/></svg>{{ t('filters.tags') }}</h3>
+          <button class="reset-tags" v-if="selectedTags.length" @click="selectedTags = []">{{ t('batch.cancel') }} ({{ selectedTags.length }})</button>
           <div class="keyword-search">
-            <input type="text" v-model="keywordFilter" :placeholder="t('filters.searchKeywords')"
+            <input type="text" v-model="tagFilter" :placeholder="t('filters.searchTags')"
               class="keyword-search-input" />
           </div>
           <div class="keywords">
-            <label v-for="keyword in filteredKeywords" :key="keyword" class="filter-label keyword-label">
-              <input type="checkbox" v-model="selectedKeywords" :value="keyword">
+            <label v-for="keyword in filteredTags" :key="keyword" class="filter-label keyword-label">
+              <input type="checkbox" v-model="selectedTags" :value="keyword">
               <span class="checkmark"></span>
               <span class="label-text">{{ keyword }}</span><small>{{ tagCounts.get(keyword) }}</small>
             </label>
           </div>
-          <button v-if="filteredUniqueKeywords.length > 20 && !showAllKeywords" @click="showAllKeywords = true"
+          <button v-if="filteredUniqueTags.length > 20 && !showAllTags" @click="showAllTags = true"
             class="show-more-btn">
             {{ t('filters.showMore') }}
           </button>
@@ -144,14 +144,17 @@
           <div v-for="prompt in filteredPrompts" :key="prompt.index" class="prompt-card" :class="{ chosen: isSelected(prompt) }">
             <div class="prompt-header" @click="togglePromptSelection(prompt)">
               <label class="select-container" @click.stop>
-                <input type="checkbox" :aria-label="prompt.prompt.slice(0, 60)" :checked="isSelected(prompt)" @change="togglePromptSelection(prompt)" @click.stop>
+                <input type="checkbox" :aria-label="prompt.text.slice(0, 60)" :checked="isSelected(prompt)" @change="togglePromptSelection(prompt)" @click.stop>
                 <span class="select-checkmark"></span>
               </label>
-              <button class="star-action" :disabled="busy" :aria-pressed="isFavorite(prompt)" @click.stop="toggleFavorite(prompt)"
+              <button v-if="!personal" class="star-action add-market" :title="t('library.add')" :aria-label="t('library.add')" @click.stop="openAdd([prompt])">
+                <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+              <button v-else class="star-action" :disabled="busy" :aria-pressed="isFavorite(prompt)" @click.stop="toggleFavorite(prompt)"
                 :title="t(isFavorite(prompt) ? 'stars.remove' : 'stars.add')" :aria-label="t(isFavorite(prompt) ? 'stars.remove' : 'stars.add')">
                 <StarIcon />
               </button>
-              <button class="copy-action" @click.stop="copyPrompt(prompt.prompt)" :title="t('prompts.copyHint')" :aria-label="t('prompts.copyHint')">
+              <button class="copy-action" @click.stop="copyPrompt(prompt.text)" :title="t('prompts.copyHint')" :aria-label="t('prompts.copyHint')">
                 <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg>
               </button>
               <span class="category-tag" :style="categoryColor(prompt.category)">
@@ -159,10 +162,10 @@
               </span>
             </div>
             <small v-if="personal" class="pin-state">{{ t(prompt.pinned ? 'library.pinned' : 'library.unpinned') }}</small>
-            <PromptText :text="prompt.prompt" :labels="messages[currentLang].prompts" @copy="copyPrompt(prompt.prompt)" />
-            <div v-if="prompt.keywords.length" class="prompt-keywords">
-              <button v-for="keyword in prompt.keywords" :key="keyword" class="keyword-tag" :aria-pressed="selectedKeywords.includes(keyword)"
-                @click="toggleKeyword(keyword)">
+            <PromptText :text="prompt.text" :labels="messages[currentLang].prompts" @copy="copyPrompt(prompt.text)" />
+            <div v-if="prompt.tags.length" class="prompt-keywords">
+              <button v-for="keyword in prompt.tags" :key="keyword" class="keyword-tag" :aria-pressed="selectedTags.includes(keyword)"
+                @click="toggleTag(keyword)">
                 {{ keyword }}
               </button>
             </div>
@@ -184,7 +187,8 @@
       <button class="review" @click="showSelectedPrompts" :title="t('batch.review')">{{ countText('selected') }}</button>
       <button v-if="filteredPrompts.some(p => !isSelected(p))" @click="selectResults">{{ t('batch.all') }}</button>
       <div class="batch-actions">
-        <button class="primary" @click="showSelectedPrompts">{{ t('batch.export') }}</button>
+        <button v-if="!personal" class="primary" @click="openAdd(selectedPrompts)">{{ t('library.add') }}</button>
+        <button :class="{ primary: personal }" @click="showSelectedPrompts">{{ t('batch.export') }}</button>
         <button v-if="personal" :disabled="busy" @click="sharing = selectedPrompts.map(p => p.text)">{{ t('batch.share') }}</button>
         <button v-else @click="openSocial(selectedPrompts)">{{ t('batch.share') }}</button>
         <button v-if="personal" :disabled="busy" @click="openEditor(selectedPrompts, true)">{{ t('organize.short') }}</button>
@@ -192,6 +196,23 @@
       </div>
       <button class="dismiss" @click="clearSelected" :aria-label="t('batch.cancel')" :title="t('batch.cancel')">×</button>
     </div>
+    <dialog ref="addDialog" class="delete-dialog organize" @close="writeToken = ''; pendingAdd = []" @cancel="busy && $event.preventDefault()">
+      <form @submit.prevent="saveMarket" autocomplete="off">
+        <h2>{{ t('library.add') }} · {{ pendingAdd.length }}</h2>
+        <label>{{ t('batch.repository') }}
+          <input v-model.trim="destination" required placeholder="owner/repo" :disabled="busy">
+        </label>
+        <label>{{ t('batch.write') }}
+          <input type="password" v-model.trim="writeToken" :required="!reuseSaved" autocomplete="new-password"
+            :placeholder="reuseSaved ? t('library.keep') : t('library.token')" :disabled="busy">
+        </label>
+        <p v-if="addError" role="alert">{{ addError }}</p>
+        <footer>
+          <button type="button" @click="addDialog.close()" :disabled="busy">{{ t('share.cancel') }}</button>
+          <button class="primary" :disabled="busy">{{ busy ? '…' : t('library.add') }}</button>
+        </footer>
+      </form>
+    </dialog>
     <dialog ref="starDialog" class="delete-dialog organize" @close="writeToken = ''" @cancel="busy && $event.preventDefault()">
       <form @submit.prevent="toggleFavorite(starTarget, true)" autocomplete="off">
         <h2>{{ t('stars.label') }}</h2>
@@ -237,7 +258,7 @@
         <h2 id="delete-title">{{ countText('confirm') }}</h2>
         <strong>{{ repo }}</strong>
         <p>{{ t('batch.note') }}</p>
-        <ol><li v-for="item in selectedPrompts" :key="item.index">{{ item.keywords.join(' · ') }} · {{ item.category }} · {{ item.prompt }}</li></ol>
+        <ol><li v-for="item in selectedPrompts" :key="item.index">{{ item.tags.join(' · ') }} · {{ item.category }} · {{ item.text }}</li></ol>
         <label>{{ t('batch.write') }}
           <input type="password" v-model.trim="writeToken" autocomplete="new-password" :placeholder="t('batch.token')" :disabled="deleting">
         </label>
@@ -261,13 +282,13 @@
               <span class="category-tag" :style="categoryColor(prompt.category)">
                 {{ prompt.category }}
               </span>
-              <div class="tag-list"><span v-for="tag in prompt.keywords" :key="tag" class="keyword-tag">{{ tag }}</span></div>
+              <div class="tag-list"><span v-for="tag in prompt.tags" :key="tag" class="keyword-tag">{{ tag }}</span></div>
               <button class="remove-btn" @click="removeSelectedPrompt(prompt)">
                 {{ t('modal.remove') }}
               </button>
             </div>
-            <div class="selected-prompt-content" @click="copyPrompt(prompt.prompt)">
-              {{ prompt.prompt }}
+            <div class="selected-prompt-content" @click="copyPrompt(prompt.text)">
+              {{ prompt.text }}
               <div class="copy-hint">{{ t('prompts.copyHint') }}</div>
             </div>
           </div>
@@ -319,40 +340,51 @@ import LibraryArt from './LibraryArt.vue'
 import SocialDialog from './SocialDialog.vue'
 import ShareDialog from './ShareDialog.vue'
 import { readCredentials, saveCredentials, forgetCredentials } from './credentials.mjs'
-import { readSnapshot, changeFavorite, removeRecords, organizeRecords, splitTags, repositoryName } from './private'
+import { publicRecord, addFromMarket, readSnapshot, changeFavorite, removeRecords, organizeRecords, splitTags, repositoryName } from './private'
 
 
 const brandUrl = import.meta.env.BASE_URL + 'logo.svg'
 const market = ref([])
 const favoritesOnly = ref(false)
-const publicStars = ref(new Set())
+const addDialog = ref(null)
+const destination = ref('')
+const pendingAdd = ref([])
+const addError = ref('')
+const reuseSaved = computed(() => savedPair.value && destination.value === saved.value.repo)
+function openAdd(items) {
+  if (personal.value || busy.value || !items.length || items.some(p => !market.value.includes(p))) return
+  pendingAdd.value = items.map(publicRecord)
+  destination.value = saved.value.repo
+  addError.value = writeToken.value = ''
+  addDialog.value.showModal()
+}
+async function saveMarket() {
+  if (personal.value || busy.value || !pendingAdd.value.length) return
+  busy.value = true
+  addError.value = ''
+  try {
+    const added = await addFromMarket(destination.value, writeToken.value || (reuseSaved.value ? saved.value.token : ''), pendingAdd.value)
+    addDialog.value.close()
+    selectedPrompts.value = []
+    showToastMessage(added ? 'added' : 'exists', { count: added })
+  } catch (error) {
+    addError.value = t.value(['409', '422'].includes(error.message) ? 'batch.conflict'
+      : ['401', '403', '404', 'invalid', 'private'].includes(error.message) ? 'library.denied' : 'organize.error')
+  } finally {
+    busy.value = false
+    writeToken.value = ''
+  }
+}
 const starDialog = ref(null)
 const starTarget = ref(null)
-const starKey = 'awesome.public-favorites'
-try {
-  const ids = JSON.parse(localStorage.getItem(starKey) || '[]')
-  if (Array.isArray(ids)) publicStars.value = new Set(ids)
-} catch { /* Local favorites are optional. */ }
-function isFavorite(item) {
-  return personal.value ? !!item.favorite : publicStars.value.has(item.publicId)
-}
+function isFavorite(item) { return !!item.favorite }
 function matchesPin(item) {
   return !personal.value || pinScope.value === 'all' || item.pinned === (pinScope.value === 'pinned')
 }
 const favoriteCount = computed(() => prompts.value.filter(p => isFavorite(p) && matchesPin(p)).length)
 async function toggleFavorite(item, retry = false) {
-  if (busy.value) return
+  if (busy.value || !personal.value) return
   const favorite = !isFavorite(item)
-  if (!personal.value) {
-    const next = new Set(publicStars.value)
-    if (favorite) next.add(item.publicId)
-    else next.delete(item.publicId)
-    try {
-      localStorage.setItem(starKey, JSON.stringify([...next]))
-      publicStars.value = next
-    } catch { showToastMessage('storage') }
-    return
-  }
   const request = controller
   busy.value = true
   failure.value = ''
@@ -515,7 +547,7 @@ const failure = ref('')
 let controller
 const prompts = computed(() => personal.value
   ? (snapshot.value || []).map((item, index) => ({
-      ...item, index, prompt: item.text, keywords: item.tags,
+      ...item, index,
       category: item.category || t.value('organize.empty')
     }))
   : (collection.value ?? market.value))
@@ -524,12 +556,12 @@ function resetFilters() {
   favoritesOnly.value = false
   pinScope.value = 'all'
   selectedCategories.value = []
-  selectedKeywords.value = []
+  selectedTags.value = []
   if (showModal.value) closeModal()
   selectedPrompts.value = []
-  searchQuery.value = keywordFilter.value = ''
+  searchQuery.value = tagFilter.value = ''
   expanded.value = showFilters.value = false
-  showAllKeywords.value = false
+  showAllTags.value = false
 }
 function disconnect() {
   sharing.value = null
@@ -604,13 +636,13 @@ async function connect(persist) {
 }
 const selectedPrompts = ref([])
 const selectedCategories = ref([])
-const selectedKeywords = ref([])
+const selectedTags = ref([])
 const searchQuery = ref('')
 const showToast = ref(false)
 const toastMessage = ref('')
 const darkMode = ref(false)
-const showAllKeywords = ref(false)
-const keywordFilter = ref('')
+const showAllTags = ref(false)
+const tagFilter = ref('')
 const showModal = ref(false)
 const currentLang = ref(preferredLanguage())
 const simpleExportMode = ref(false)
@@ -645,9 +677,7 @@ const loadPrompts = async () => {
     }
     const data = await response.json()
     market.value = await Promise.all(data.map(async (p, index) => ({
-      publicId: await publicId(p.prompt ?? p.text),
-      index, prompt: p.prompt ?? p.text, category: p.category || t.value('organize.empty'),
-      keywords: p.tags ?? p.keywords ?? []
+      ...publicRecord(p), index, publicId: await publicId(p.text)
     })))
     await loadCollection()
   } catch (error) {
@@ -669,29 +699,29 @@ const uniqueCategories = computed(() => {
 const tagCounts = computed(() => {
   const counts = new Map()
   for (const item of prompts.value) {
-    for (const tag of item.keywords) counts.set(tag, (counts.get(tag) || 0) + 1)
+    for (const tag of item.tags) counts.set(tag, (counts.get(tag) || 0) + 1)
   }
   return counts
 })
-const uniqueKeywords = computed(() => [...tagCounts.value.keys()].sort((a,b) =>
+const uniqueTags = computed(() => [...tagCounts.value.keys()].sort((a,b) =>
   tagCounts.value.get(b) - tagCounts.value.get(a) || a.localeCompare(b, currentLang.value)))
 
 // 过滤后的关键词列表
-const filteredUniqueKeywords = computed(() => {
-  if (!keywordFilter.value) {
-    return uniqueKeywords.value
+const filteredUniqueTags = computed(() => {
+  if (!tagFilter.value) {
+    return uniqueTags.value
   }
-  return uniqueKeywords.value.filter(keyword =>
-    keyword.toLowerCase().includes(keywordFilter.value.toLowerCase())
+  return uniqueTags.value.filter(keyword =>
+    keyword.toLowerCase().includes(tagFilter.value.toLowerCase())
   )
 })
 
 // 显示的关键词（可能受限制）
-const filteredKeywords = computed(() => {
-  if (showAllKeywords.value) {
-    return filteredUniqueKeywords.value
+const filteredTags = computed(() => {
+  if (showAllTags.value) {
+    return filteredUniqueTags.value
   }
-  return filteredUniqueKeywords.value.slice(0, 20)
+  return filteredUniqueTags.value.slice(0, 20)
 })
 
 
@@ -705,14 +735,14 @@ const filteredPrompts = computed(() => {
       selectedCategories.value.includes(prompt.category)
 
     // 关键词筛选
-    const keywordMatch = selectedKeywords.value.length === 0 ||
-      selectedKeywords.value.some(k => prompt.keywords.includes(k))
+    const keywordMatch = selectedTags.value.length === 0 ||
+      selectedTags.value.some(k => prompt.tags.includes(k))
 
     // 搜索筛选
     const searchMatch = !searchQuery.value ||
       prompt.category.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
-      prompt.prompt.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
-      prompt.keywords.some(k => k.toLowerCase().includes(searchQuery.value.toLowerCase()))
+      prompt.text.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
+      prompt.tags.some(k => k.toLowerCase().includes(searchQuery.value.toLowerCase()))
 
     return categoryMatch && keywordMatch && searchMatch
   })
@@ -761,8 +791,8 @@ const showToastMessage = (messageKey, params = {}) => {
 const exportSelected = () => {
   try {
     const exportData = simpleExportMode.value
-      ? selectedPrompts.value.map(item => item.prompt)
-      : selectedPrompts.value.map(({ index, publicId, ...p }) => personal.value ? snapshot.value[index] : p)
+      ? selectedPrompts.value.map(item => item.text)
+      : selectedPrompts.value.map(p => personal.value ? snapshot.value[p.index] : publicRecord(p))
     
     const dataStr = JSON.stringify(exportData, null, 2)
     const dataBlob = new Blob([dataStr], { type: 'application/json' })
@@ -791,11 +821,11 @@ const exportSelected = () => {
 }
 
 // 切换关键词选择
-const toggleKeyword = (keyword) => {
-  if (selectedKeywords.value.includes(keyword)) {
-    selectedKeywords.value = selectedKeywords.value.filter(k => k !== keyword)
+const toggleTag = (keyword) => {
+  if (selectedTags.value.includes(keyword)) {
+    selectedTags.value = selectedTags.value.filter(k => k !== keyword)
   } else {
-    selectedKeywords.value.push(keyword)
+    selectedTags.value.push(keyword)
   }
 }
 

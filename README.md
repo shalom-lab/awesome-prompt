@@ -18,29 +18,30 @@
 
 </div>
 
-## 🚀 Quick start
+## 🚀 Try your first prompt
 
-| Goal | How |
-| --- | --- |
-| Find a prompt | Search the public catalog by text, category or tag. Click the text or copy icon to copy the full prompt. |
-| Insert text on another site | Export the selection in full mode. In Easy Prompt, use **Import → Append**, pin the prompt and right-click an editable field to choose **Insert Prompt**. |
-| Manage your library | Enable GitHub sync in the extension. Open **My prompts** and use Settings or pre-inject your credentials. |
-| Host your own site | [Deploy a fork to GitHub Pages](#deploy). Keep private data in a separate repository. |
+1. Open [Featured Prompts](https://shalom-lab.github.io/awesome-prompt/). No sign-in required.
+2. Search by text, category or tag. Click a card’s text to copy the full prompt.
+3. Choose **+** on a card or select several prompts and choose **Add to my library**. Confirm your private repository and use a token with Contents write access. The dialog uses new credentials once. Identical text is skipped, preserving your edits. New copies start unpinned and unstarred. Manage stars, categories and tags in **My prompts**.
 
-**Favorites and pins are independent.** Star prompts you use often. Pins control the extension’s insertion menu. Combine the favorites filter with either pin state. Public stars stay in this browser. Private stars are saved in your repository.
+To reuse prompts on other sites, select cards and **Export** in full mode. In [Easy Prompt](https://github.com/shalom-lab/easy-prompt), choose **Import → Append**, pin a prompt, then right-click an editable field and choose **Insert Prompt**.
 
 **11 interface languages.** Browser preferences select Simplified or Traditional Chinese, English, Japanese, Korean, French, German, Spanish, Portuguese, Russian or Italian. Your manual selection takes priority.
 
 <a name="byok"></a>
 
-## 🔑 GitHub BYOK and automatic credential loading
+## 🔑 Connect a private library (optional)
 
 1. Create a **private GitHub repository** with any name. Initialize it with a README. Keep tokens out of the repository.
 2. [Create a fine-grained token](https://github.com/settings/personal-access-tokens/new) limited to that repository. Grant **Contents → Read and write** for the extension. Use a separate **Contents → Read-only** token for the website.
 3. In **Settings → GitHub sync**, enter `owner/repo` or a GitHub repository URL and the extension token. Choose **Pinned** (default), **Unpinned** or **All**. Click **Save & sync** and allow GitHub API access.
 4. Open **My prompts → Settings**, enter the same repository and your website token, then select **Save and connect**. Browse with read-only access. Supply a temporary write token when changing categories, tags, favorites or deleting entries.
 
-### Pre-inject credentials into localStorage
+> [!IMPORTANT]
+> Credentials persist in plain text across reloads, browser restarts and visits to Featured Prompts. Scripts on the same origin can read them, including other Pages projects under the same domain. Use a trusted, dedicated origin and minimal permissions. Never put tokens in URLs, repositories, build variables or issues.
+
+<details>
+<summary>Advanced · Pre-inject and clear BYOK credentials</summary>
 
 **Use Settings or prefill localStorage. The site reads both keys on startup.** Opening **My prompts** then connects automatically. The extension does not send its token to the website.
 
@@ -61,22 +62,16 @@ if (repo?.trim() && token?.trim()) {
 }
 ```
 
-> [!IMPORTANT]
-> Credentials persist in plain text across reloads, browser restarts and visits to the catalog. Scripts on the same origin can read them, including other Pages projects under the same domain. Use a trusted, dedicated origin and minimal permissions. Never put tokens in URLs, repositories, build variables or issues.
-
 Choose **My prompts → Settings → Clear credentials** and confirm to remove both keys. This leaves the GitHub token and remote files intact. The extension stores its own credentials locally. Disable extension sync to clear them. For 401 or 403 errors check the repository name, token expiration and Contents permissions.
 
-### Sync behavior
+</details>
+
+<details>
+<summary>Sync behavior and private file format</summary>
 
 Sync is off by default. Local edits are saved immediately and batched for background upload after about one second. Automatic sync retries network and temporary server failures after about five minutes. Check status or retry in Settings.
 
 **Incremental sync** merges favorite changes and appends missing records to `easy-prompts-data/prompts.json` on the default branch (1 MB limit). The filter applies to uploads only. After saving, choose **Pull to local** to append missing records from the whole remote file. Matching records can receive updated categories and tags. Text edits and pin changes keep both versions. Deletions never propagate, so pulling can restore locally deleted prompts.
-
-## 🏷️ Categories and tags
-
-In the extension, press Space to add a tag. Enter up to three unique tags per prompt. Click × or press Backspace in the empty field to remove one. Saving includes the last tag. Extra tags from the website or imports are preserved.
-
-In **My prompts**, choose **Category & tags**. Enter a category, separate tags with spaces and press Enter to add them. Select several cards and choose **Categorize** to replace only the checked fields. Saving requires Contents write permission for the private repository. Filter by category, tags and pin status together. Pin status is read-only on the web. Change it in Easy Prompt. Public submission tags are entered separately.
 
 The private file and full extension backups use this record format.
 
@@ -86,44 +81,79 @@ The private file and full extension backups use this record format.
 
 - Starring or unstarring adds `favorite` and `favoriteUpdatedAt` (milliseconds). The latest star change wins on sync. Missing tags default to an empty array.
 
-- Match on exact text and pin state. Use **Pull to local** to refresh tags, categories and stars on matching entries. Full imports map the public catalog’s `prompt` and `keywords` to `text` and `tags`. Simple export keeps only text.
+- Match on exact text and pin state. Use **Pull to local** to refresh tags, categories and stars on matching entries. Featured Prompts and your private library share the same `text`, `category` and `tags` fields. Simple export keeps only text.
 
-## 🗂️ Bulk actions
+</details>
+
+## 🗂️ Organize your prompts
+
+- **Favorites** mark prompts you use often. **Pins** control the extension’s insertion menu and can only be changed in Easy Prompt. Combine both filters.
+- **Category & tags** edits a single card. For multiple cards, select **Categorize** in the bottom bar. Each prompt has one category. Checked fields replace previous values.
+- **Export** keeps full records by default. Click the selected count to review all entries, including hidden results.
+
+<details>
+<summary>Show bulk actions, tag entry and deletion details</summary>
 
 ![Bulk actions](./images/selection.png)
 
-Check a card to open the bottom action bar. Click the count to review all selections, including hidden results. Switching language keeps your selection.
+In the extension, press Space to add a tag. Enter up to three unique tags per prompt. Click × or press Backspace in the empty field to remove one. Saving includes the last tag. Extra tags from the website or imports are preserved.
 
-- **Export** works in both libraries. Private exports include categories, tags and pin states by default.
-- **Categorize** assigns one existing or new category to selected private prompts. It replaces the previous category and can also update tags.
-- **Share** links to a public selection or groups selected private prompts into one public issue with a shared title, category and keywords. Review and edit each entry before publishing.
 - **Delete** requires confirmation and Contents write permission on the private repository. Keep your browsing token read-only and enter a scoped write token just for the deletion. The field clears afterward. Refresh and reselect if the file has changed.
 
 Deleting on the website affects the current remote file only. Git history and local copies remain. Remove matching local prompts on all syncing devices first to prevent re-upload.
 
-## 🔗 Share the site or a public selection
+</details>
 
-Use **Share site** to copy the public URL or share via the system share sheet, X or LinkedIn. Select public cards and choose **Share** to link directly to a collection. The URL contains hashes of public prompt text. Changed or removed entries may become unavailable. Private submissions still require review and confirmation on GitHub.
+## 📮 Share or contribute
 
-## 📮 Submit a prompt for review
+**Share public prompts.** Use the header share button for the site, or select public cards and choose **Share** for a collection. Copy the link or use the system share sheet, X or LinkedIn. Changed or removed prompts may disappear from old links.
 
-- In **My prompts**, choose **Share**. Add a title, category and keywords. Remove sensitive content, preview and confirm. This edits a copy.
+**Submit via GitHub Issue.** In **My prompts**, select one or more cards, choose **Share**, enter a title, category and tags, then preview and confirm. Click **Create** on GitHub to submit for review. Switching libraries clears the selection.
+
+> [!WARNING]
+> **Issues are public as soon as you submit.** Remove sensitive information first. Entries appear on the site only after review and inclusion in the Featured Prompts data file.
+
+<details>
+<summary>Issue example · Featured Prompts format</summary>
+
+```json
+{
+  "text": "Turn meeting notes into decisions, owners and deadlines.",
+  "category": "Productivity",
+  "tags": [
+    "meetings",
+    "tasks"
+  ]
+}
+```
+
+Use `text`, `category` and `tags` for public entries. Do not upload private backups.
+
+</details>
+
+<details>
+<summary>GitHub issue submission and review</summary>
+
+- In **My prompts**, choose **Share**. Add a title, category and tags. Remove sensitive content, preview and confirm. This edits a copy.
 - Sign in to GitHub. Keep the `[Prompt] ` prefix and click **Create** on the prefilled issue. Copy and paste long bodies manually. **Issues are public immediately**, including during review. The private token is never used for submission. Forks also submit to the [upstream repository](https://github.com/shalom-lab/awesome-prompt/issues) by default.
 - Check **My submissions** for status. New submissions receive `pending`. Maintainers review and merge the accepted JSON object (individual array entries for bulk submissions) into `public/awesome_prompts.json` on main before applying `approved`. Apply `rejected` to decline. Either label clears pending and closes the issue. Labels alone do not publish content.
 - Enable Issues and Actions on the receiving repository. The review workflow only needs Issues write permission and never executes submitted text.
 
+</details>
+
 <a name="deploy"></a>
 
-## 🌐 Recommended setup: publish your own fork
+## 🌐 Deploy your own fork
 
-1. [Fork awesome-prompt](https://github.com/shalom-lab/awesome-prompt/fork) and keep its name. Use this public repository for the site and its public catalog. Keep personal data in a separate private repository.
+1. [Fork awesome-prompt](https://github.com/shalom-lab/awesome-prompt/fork) and keep its name. Use this public repository for the site and its featured prompts. Keep personal data in a separate private repository.
 2. Enable workflows in **Actions** if prompted. In **Settings → Pages → Build and deployment**, choose **GitHub Actions** as the source.
 3. Open **Actions → Deploy to GitHub Pages → Run workflow**, select `main` and run it. Find the deployed address in **Settings → Pages**, usually `https://YOUR-USERNAME.github.io/awesome-prompt/`. No custom tokens or secrets are needed for deployment.
-4. Your market reads the fork’s `public/awesome_prompts.json`. Edit it or use **Sync fork → Update branch** for upstream updates. Run the workflow again if needed.
+4. Featured Prompts reads the fork’s `public/awesome_prompts.json`. Edit it or use **Sync fork → Update branch** for upstream updates. Run the workflow again if needed.
 
 Only enter credentials on sites you trust. Keep private tokens out of the fork, build variables, URLs and issues.
 
-## 🛠️ Local Development
+<details>
+<summary>Local development and tests (Vue 3 + Vite)</summary>
 
 ```bash
 # Clone the project
@@ -143,37 +173,9 @@ node --test
 npm run build
 ```
 
-## 🛠️ Tech Stack
+</details>
 
-- **Frontend Framework:** Vue 3
-- **Build Tool:** Vite
-- **State Management:** Vue Composition API
-- **Styling:** CSS Variables
-- **CI/CD:** GitHub Actions
-- **Hosting:** GitHub Pages
-
-## 🤝 Contributing
-
-We welcome all contributions! Here's how you can help:
-
-### Adding New Prompts
-
-1. Add your prompts to `public/awesome_prompts.json`
-2. Each prompt should include:
-   ```json
-   {
-     "prompt": "Your prompt text here",
-     "category": "Category Name",
-     "keywords": ["keyword1", "keyword2", "keyword3"]
-   }
-   ```
-3. Submit a Pull Request
-
-### Other Contributions
-
-- Report bugs by creating issues
-- Submit PRs to help solve issues or add features
-- Improve documentation
+[Report an issue](https://github.com/shalom-lab/awesome-prompt/issues) or open a PR to improve features, translations or documentation.
 
 ## 📝 License
 
