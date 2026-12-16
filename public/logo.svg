@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" role="img" aria-label="Awesome Prompts">
+  <defs>
+    <linearGradient id="outer" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#2759ce"/><stop offset="1" stop-color="#153cb2"/>
+    </linearGradient>
+    <linearGradient id="inner" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#538dff"/><stop offset="1" stop-color="#336fe8"/>
+    </linearGradient>
+    <g id="pages">
+      <path fill="url(#outer)" d="M32 896V454C32 248 163 128 340 128Q444 128 496 205V242Q435 204 358 204C217 204 144 307 144 458V896Z"/>
+      <path fill="url(#inner)" d="M176 896V463C176 322 258 242 363 242Q452 242 496 301V333Q445 305 389 305C317 305 272 369 272 461V896Z"/>
+      <path fill="url(#inner)" d="M304 896V481C304 398 355 353 429 353Q471 353 496 371V409C439 409 400 448 400 504V896Z"/>
+    </g>
+  </defs>
+  <use href="#pages"/>
+  <use href="#pages" transform="translate(1024 0) scale(-1 1)"/>
+</svg>

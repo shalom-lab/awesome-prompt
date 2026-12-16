@@ -34,11 +34,14 @@ jobs:
       - name: Install Dependencies
         run: npm ci
 
-      - name: Build
-        run: npm run build
-
       - name: Setup Pages
+        id: pages
         uses: actions/configure-pages@v4
+
+      - name: Build
+        env:
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
+        run: npm run build
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

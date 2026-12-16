@@ -1,0 +1,40 @@
+name: Review prompt submissions
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  issues: write
+
+concurrency:
+  group: submission-${{ github.event.issue.number }}
+
+jobs:
+  review:
+    if: >-
+      startsWith(github.event.issue.title, '[Prompt] ') &&
+      (github.event.action == 'opened' || github.event.label.name == 'approved' || github.event.label.name == 'rejected')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NUMBER: ${{ github.event.issue.number }}
+      DECISION: ${{ github.event.label.name }}
+    steps:
+      - name: Mark new submissions pending
+        if: github.event.action == 'opened'
+        run: |
+          ensure_label() {
+            gh label create "$1" --color "$2" || gh api "repos/$GH_REPO/labels/$1" --silent
+          }
+          ensure_label pending D4A72C
+          ensure_label approved 238636
+          ensure_label rejected CF222E
+          gh issue edit "$NUMBER" --add-label pending
+      - name: Finish manual review
+        if: github.event.action == 'labeled'
+        run: |
+          other=approved
+          if [ "$DECISION" = approved ]; then other=rejected; fi
+          gh issue edit "$NUMBER" --remove-label pending --remove-label "$other"
+          gh issue close "$NUMBER"
