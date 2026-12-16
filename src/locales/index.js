@@ -1,6 +1,6 @@
 export const languages = {
-  zh: '简体中文', en: 'English', ja: '日本語', ko: '한국어', fr: 'Français',
-  de: 'Deutsch', es: 'Español', pt: 'Português (BR)', ru: 'Русский', it: 'Italiano'
+  zh: '简体中文', 'zh-Hant': '繁體中文', en: 'English', ja: '日本語', ko: '한국어', fr: 'Français',
+  de: 'Deutsch', es: 'Español', pt: 'Português', ru: 'Русский', it: 'Italiano'
 }
 
 const files = import.meta.glob('./*.json', { eager: true, import: 'default' })
@@ -14,7 +14,9 @@ export function preferredLanguage() {
     if (Object.hasOwn(languages, saved)) return saved
   } catch { /* Storage may be disabled. */ }
   for (const locale of navigator.languages || [navigator.language]) {
-    const code = locale.split('-')[0].toLowerCase()
+    const [code, ...parts] = locale.toLowerCase().split('-')
+    if (code === 'zh' && !parts.includes('hans') &&
+        parts.some(part => ['hant', 'tw', 'hk', 'mo'].includes(part))) return 'zh-Hant'
     if (Object.hasOwn(languages, code)) return code
   }
   return 'en'

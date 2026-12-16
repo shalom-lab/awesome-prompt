@@ -1,0 +1,145 @@
+{
+  "social": {
+    "site": "分享網站",
+    "collection": "分享的提示詞",
+    "missing": "{count} 則已下架或更新",
+    "all": "查看全部",
+    "link": "複製連結",
+    "done": "已複製",
+    "system": "透過系統分享",
+    "close": "關閉",
+    "error": "請手動複製連結",
+    "note": "連結只會開啟公開市集，不含私人資料庫內容或權杖。"
+  },
+  "organize": {
+    "anyPin": "所有狀態",
+    "edit": "分類與標籤",
+    "short": "加入分類",
+    "category": "分類",
+    "tags": "標籤",
+    "empty": "未分類",
+    "keep": "保留各自原值",
+    "hint": "用空格分隔標籤，按 Enter 新增",
+    "save": "儲存",
+    "saving": "儲存中…",
+    "error": "儲存失敗，請檢查網路及寫入權限。",
+    "batch": "只會更新勾選的欄位，並套用到所有選取的項目。",
+    "saved": "分類與標籤已更新",
+    "remove": "移除標籤"
+  },
+  "batch": {
+    "selected": "已選取 {count} 則",
+    "all": "全選搜尋結果",
+    "cancel": "取消選取",
+    "export": "匯出",
+    "share": "分享",
+    "delete": "刪除",
+    "confirm": "從私人儲存庫刪除 {count} 則提示詞？",
+    "remove": "確認刪除",
+    "busy": "正在刪除…",
+    "note": "只會刪除遠端檔案中的以下項目。Git 歷程與擴充功能的本機資料仍會保留，下次同步時可能再次上傳。",
+    "write": "需要私人儲存庫的 Contents 讀寫權限。如果目前的權杖只有讀取權限，請輸入僅供本次操作使用的寫入權杖。",
+    "token": "寫入權杖（選填）",
+    "conflict": "遠端檔案已變更，請關閉視窗、重新整理後再選取。",
+    "error": "無法確認刪除結果，請重新整理並檢查網路與寫入權限。",
+    "language": "語言",
+    "theme": "切換明暗主題",
+    "repository": "私人儲存庫",
+    "review": "檢視選取的項目"
+  },
+  "share": {
+    "start": "投稿至公開市集",
+    "mine": "我的投稿",
+    "edit": "編輯投稿",
+    "preview": "確認公開內容",
+    "title": "投稿標題",
+    "category": "分類",
+    "keywords": "標籤（以空格或逗號分隔）",
+    "text": "提示詞內容",
+    "hint": "只會編輯投稿副本。私人儲存庫網址、權杖、私人標籤與釘選狀態都不會附加到投稿中。",
+    "warning": "建立 GitHub Issue 後，內容和你的 GitHub 使用者名稱會立即公開，在審核期間也能被查看。通過審核並收錄後才會出現在市集。",
+    "consent": "我已確認內容不含敏感資訊，並同意公開分享。",
+    "cancel": "取消",
+    "next": "預覽投稿",
+    "back": "返回編輯",
+    "open": "前往 GitHub 建立 Issue ↗",
+    "final": "預先填好的連結可能保留在瀏覽紀錄中。請在 GitHub 點選 Create 完成投稿。",
+    "long": "請複製下方內容，貼到 GitHub Issue 的內文後點選 Create。",
+    "copy": "複製投稿內容",
+    "copied": "已複製",
+    "failed": "請手動複製上方內容",
+    "tooLong": "投稿內容過長，請縮短提示詞。"
+  },
+  "library": {
+    "more": "分類",
+    "less": "收合",
+    "market": "公開市集",
+    "mine": "我的提示詞",
+    "title": "連線至 Easy Prompt 私人儲存庫",
+    "help": "請先在 Easy Prompt 啟用同步。建議使用僅能讀取該私人儲存庫的權杖。憑證儲存在瀏覽器的 localStorage，同源指令碼可讀取，請只在可信任的裝置與網站使用。",
+    "connect": "儲存並連線",
+    "refresh": "重新整理",
+    "disconnect": "中斷連線",
+    "pinned": "已釘選",
+    "unpinned": "未釘選",
+    "error": "讀取失敗，請檢查網路、私人儲存庫、權杖權限及擴充功能的同步狀態。",
+    "heading": "探索提示詞",
+    "token": "GitHub 權杖",
+    "settings": "設定",
+    "saved": "已儲存",
+    "unset": "尚未設定",
+    "clear": "清除憑證",
+    "confirm": "清除這台裝置儲存的儲存庫名稱和權杖？私人儲存庫中的檔案會保留。",
+    "keep": "留空以使用已儲存的權杖",
+    "storageError": "無法儲存或清除，請檢查瀏覽器的本機儲存權限。",
+    "denied": "請檢查儲存庫名稱、權杖授權範圍和 Contents 權限。"
+  },
+  "header": {
+    "title": "Awesome Prompts",
+    "viewSelected": "已選取的提示詞 ({count})",
+    "darkMode": "切換深色模式",
+    "github": "在 GitHub 上查看",
+    "easyPrompt": "前往 Easy Prompt"
+  },
+  "search": {
+    "placeholder": "搜尋提示詞、分類或標籤…",
+    "short": "搜尋…"
+  },
+  "categories": {
+    "all": "全部"
+  },
+  "filters": {
+    "keywords": "篩選標籤",
+    "searchKeywords": "搜尋標籤…",
+    "showMore": "顯示更多標籤"
+  },
+  "prompts": {
+    "copyHint": "點選即可複製",
+    "noResults": "找不到符合的提示詞",
+    "more": "展開全文",
+    "less": "收合"
+  },
+  "modal": {
+    "title": "已選取的提示詞 ({count})",
+    "noSelected": "尚未選取提示詞",
+    "remove": "移除",
+    "clearAll": "取消選取",
+    "export": "匯出選取項目",
+    "simpleMode": "簡易模式（只匯出提示詞文字）"
+  },
+  "toast": {
+    "organized": "已儲存分類與標籤",
+    "cleared": "已取消選取",
+    "marketError": "無法載入市集，請重新整理頁面",
+    "copied": "已複製提示詞",
+    "copyFailed": "複製失敗，請手動複製",
+    "exported": "已匯出 {count} 則提示詞",
+    "exportFailed": "匯出失敗，請再試一次",
+    "storage": "無法儲存或清除，請檢查瀏覽器的本機儲存權限。"
+  },
+  "stars": {
+    "label": "收藏",
+    "add": "加入收藏",
+    "remove": "取消收藏"
+  }
+}

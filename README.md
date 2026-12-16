@@ -7,7 +7,7 @@
 **Find useful prompts and keep your favorites in your own GitHub library.**
 
 [![Pages](https://img.shields.io/github/actions/workflow/status/shalom-lab/awesome-prompt/deploy.yml?label=Pages&style=flat-square)](https://github.com/shalom-lab/awesome-prompt/actions/workflows/deploy.yml)
-[![Languages](https://img.shields.io/badge/i18n-10_languages-305bc9?style=flat-square)](./src/locales)
+[![Languages](https://img.shields.io/badge/i18n-11_languages-305bc9?style=flat-square)](./src/locales)
 [![MIT](https://img.shields.io/badge/license-MIT-168461?style=flat-square)](./LICENSE)
 
 [**Open site**](https://shalom-lab.github.io/awesome-prompt/) · [Connect GitHub](#byok) · [Easy Prompt](https://github.com/shalom-lab/easy-prompt) · [简体中文](./README.zh-CN.md)
@@ -29,7 +29,7 @@
 
 **Favorites and pins are independent.** Star prompts you use often. Pins control the extension’s insertion menu. Combine the favorites filter with either pin state. Public stars stay in this browser. Private stars are saved in your repository.
 
-
+**11 interface languages.** Browser preferences select Simplified or Traditional Chinese, English, Japanese, Korean, French, German, Spanish, Portuguese, Russian or Italian. Your manual selection takes priority.
 
 <a name="byok"></a>
 

@@ -35,7 +35,7 @@
           </svg>
         </button>
         <div class="language-select-container">
-          <span class="locale-code" aria-hidden="true">{{ currentLang.toUpperCase() }}</span>
+          <span class="locale-code" aria-hidden="true">{{ currentLang === 'zh-Hant' ? '繁中' : currentLang === 'zh' ? '简中' : currentLang.toUpperCase() }}</span>
           <select v-model="currentLang" class="language-select" :aria-label="t('batch.language')">
             <option v-for="(language, code) in languages" :key="code" :value="code">{{ language }}</option>
           </select>

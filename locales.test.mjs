@@ -13,9 +13,9 @@ function signature(dictionary) {
   ]))
 }
 
-test('all ten locales provide matching strings and placeholders', () => {
+test('all eleven locales provide matching strings and placeholders', () => {
   const files = readdirSync(directory).filter(file => file.endsWith('.json'))
-  assert.equal(files.length, 10)
+  assert.equal(files.length, 11)
   const expected = signature(read('en.json'))
   for (const file of files) assert.deepEqual(signature(read(file)), expected, file)
 })

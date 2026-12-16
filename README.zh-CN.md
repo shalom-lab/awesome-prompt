@@ -7,7 +7,7 @@
 **发现好用的提示词，收藏到自己的 GitHub 私有库。**
 
 [![Pages](https://img.shields.io/github/actions/workflow/status/shalom-lab/awesome-prompt/deploy.yml?label=Pages&style=flat-square)](https://github.com/shalom-lab/awesome-prompt/actions/workflows/deploy.yml)
-[![Languages](https://img.shields.io/badge/i18n-10_languages-305bc9?style=flat-square)](./src/locales)
+[![Languages](https://img.shields.io/badge/i18n-11_languages-305bc9?style=flat-square)](./src/locales)
 [![MIT](https://img.shields.io/badge/license-MIT-168461?style=flat-square)](./LICENSE)
 
 [**打开网站**](https://shalom-lab.github.io/awesome-prompt/) · [连接私有库](#byok) · [Easy Prompt](https://github.com/shalom-lab/easy-prompt) · [English](./README.md)
@@ -29,7 +29,7 @@
 
 **收藏与钉住相互独立。** 星标用于标记常用内容，钉住决定插件右键菜单里有哪些提示词。可以只看已收藏的未钉住项。公开市场的星标只保存在当前浏览器，私有库的星标写入自己的仓库。
 
-
+**11 种界面语言。** 支持简体中文、繁體中文、英语、日语、韩语、法语、德语、西班牙语、葡萄牙语、俄语和意大利语。默认跟随浏览器，手动选择优先。
 
 <a name="byok"></a>
 
