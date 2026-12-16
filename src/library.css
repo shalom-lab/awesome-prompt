@@ -226,7 +226,6 @@ body.dark-theme { background: #101522; }
 .batch-bar ~ .toast { bottom: calc(140px + env(safe-area-inset-bottom)); }
 
 .pin-scope { padding: 7px 10px; border-radius: 9px; background: var(--card-bg); color: inherit; border: 1px solid var(--border-color); }
-.pin-state { font-size: 12px; color: var(--text-secondary); margin-top: 8px; }
 .card-actions, .tag-list { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
 .card-actions { justify-content: flex-end; border-top: 1px solid var(--border-color); padding-top: 10px; }
 .card-actions button { font-size: 13px; padding: 7px 10px; }

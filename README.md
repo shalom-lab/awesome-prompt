@@ -24,7 +24,7 @@
 2. Search by text, category or tag. Click a card’s text to copy the full prompt.
 3. Select one or more prompts and choose **Add to my library**. Confirm your private repository and use a token with Contents write access. The dialog uses new credentials once. Identical text is skipped, preserving your edits. New copies start unpinned and unstarred. Manage stars, categories and tags in **My prompts**.
 
-To reuse prompts on other sites, select cards and **Export**. In [Easy Prompt](https://github.com/shalom-lab/easy-prompt), choose **Import → Append**, pin a prompt, then right-click an editable field and choose **Insert Prompt**.
+To reuse prompts on other sites, select cards and **Export**. In [Easy Prompt](https://github.com/shalom-lab/easy-prompt), choose **Import → Confirm**, pin a prompt, then right-click an editable field and choose **Insert Prompt**.
 
 **11 interface languages.** Browser preferences select Simplified or Traditional Chinese, English, Japanese, Korean, French, German, Spanish, Portuguese, Russian or Italian. Your manual selection takes priority.
 

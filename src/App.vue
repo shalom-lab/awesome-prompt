@@ -172,7 +172,6 @@
                 {{ prompt.category || t('organize.empty') }}
               </span>
             </div>
-            <small v-if="personal" class="pin-state">{{ t(prompt.pinned ? 'library.pinned' : 'library.unpinned') }}</small>
             <PromptText :text="prompt.text" :labels="messages[currentLang].prompts" @copy="copyPrompt(prompt.text)" />
             <div v-if="prompt.tags.length" class="prompt-keywords">
               <button v-for="keyword in prompt.tags" :key="keyword" class="keyword-tag" :aria-pressed="selectedTags.includes(keyword)"
@@ -256,8 +255,8 @@
         <input class="tag-entry" v-model="draft.input" :disabled="!draft.setTags || editing"
           :placeholder="t(draft.setTags ? 'organize.hint' : 'organize.keep')"
           @keydown.enter.prevent="!$event.isComposing && addTags()" @blur="addTags">
-        <label>{{ t('batch.write') }}
-          <input type="password" v-model.trim="writeToken" autocomplete="new-password" :placeholder="t('batch.token')" :disabled="editing">
+        <label v-if="draft.needsToken">{{ t('batch.write') }}
+          <input type="password" required v-model.trim="writeToken" autocomplete="new-password" :placeholder="t('library.token')" :disabled="editing">
         </label>
         <p role="alert" v-if="draft.error">{{ draft.error }}</p>
         <footer>
@@ -513,7 +512,7 @@ async function openEditor(items, categorize = false) {
   const batch = categorize
   const first = snapshot.value[items[0].index]
   draft.value = { indexes: items.map(p => p.index), batch, setCategory: true, setTags: !batch,
-    text: batch ? '' : first.text, category: batch ? '' : first.category, tags: batch ? [] : [...first.tags], input: '', error: '' }
+    text: batch ? '' : first.text, category: batch ? '' : first.category, tags: batch ? [] : [...first.tags], input: '', error: '', needsToken: false }
   await nextTick()
   editor.value.showModal()
   if (categorize) editor.value.querySelector('input[list]').focus()
@@ -538,6 +537,7 @@ async function saveEdits() {
     editor.value.close()
     return
   }
+  d.error = ''
   editing.value = true
   try {
     snapshotSha.value = await organizeRecords(repo.value, writeToken.value || saved.value.token, snapshotSha.value, d.indexes, patch)
@@ -546,7 +546,13 @@ async function saveEdits() {
     editor.value.close()
     showToastMessage(d.batch ? 'organized' : 'promptSaved')
   } catch (err) {
-    d.error = t.value(['409', '422'].includes(err.message) ? 'batch.conflict' : 'organize.error')
+    if (['401', '403', '404'].includes(err.message)) {
+      if (d.needsToken) d.error = t.value('library.denied')
+      d.needsToken = true
+      nextTick(() => editor.value.querySelector('input[type=password]')?.focus())
+    } else {
+      d.error = t.value(['409', '422'].includes(err.message) ? 'batch.conflict' : 'organize.error')
+    }
   } finally {
     editing.value = false
     writeToken.value = ''
