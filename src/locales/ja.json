@@ -1,0 +1,145 @@
+{
+  "social": {
+    "site": "サイトを共有",
+    "collection": "共有プロンプト",
+    "missing": "更新または削除済み：{count} 件",
+    "all": "すべて見る",
+    "link": "リンクをコピー",
+    "done": "コピー済み",
+    "system": "共有…",
+    "close": "閉じる",
+    "error": "リンクを手動でコピーしてください",
+    "note": "公開カタログのリンクです。非公開の内容やトークンは含まれません。"
+  },
+  "organize": {
+    "anyPin": "すべての状態",
+    "edit": "カテゴリとタグ",
+    "short": "分類",
+    "category": "カテゴリ",
+    "tags": "タグ",
+    "empty": "未分類",
+    "keep": "変更しない",
+    "hint": "スペースで区切り、Enter で追加",
+    "save": "保存",
+    "saving": "保存中…",
+    "error": "接続と書き込み権限を確認してください。",
+    "batch": "チェックした項目のみ一括で置き換えます。",
+    "saved": "カテゴリとタグを更新しました",
+    "remove": "タグを削除"
+  },
+  "batch": {
+    "selected": "{count} 件選択中",
+    "all": "検索結果を選択",
+    "cancel": "選択を解除",
+    "export": "エクスポート",
+    "share": "共有",
+    "delete": "削除",
+    "confirm": "非公開リポジトリから {count} 件削除しますか？",
+    "remove": "削除する",
+    "busy": "削除中…",
+    "note": "リモートの選択項目だけを削除します。Git 履歴とローカルのコピーは残り、次回の同期で再アップロードされる場合があります。",
+    "write": "Contents の書き込み権限が必要です。読み取り専用の場合は今回使用する書き込みトークンを入力してください。",
+    "token": "書き込みトークン（任意）",
+    "conflict": "ファイルが更新されました。閉じて再読み込みし、選び直してください。",
+    "error": "削除を確認できません。再読み込みし、接続と書き込み権限を確認してください。",
+    "language": "言語",
+    "theme": "テーマを切り替え",
+    "repository": "非公開リポジトリ",
+    "review": "選択内容を確認"
+  },
+  "share": {
+    "start": "投稿",
+    "mine": "自分の投稿",
+    "edit": "投稿を編集",
+    "preview": "公開内容を確認",
+    "title": "タイトル",
+    "category": "カテゴリ",
+    "keywords": "タグ（スペースまたはカンマ区切り）",
+    "text": "プロンプト",
+    "hint": "コピーを編集します。リポジトリ、トークン、非公開タグ、ピンの状態は含まれません。",
+    "warning": "審査中でも GitHub ユーザー名と Issue はすぐに公開されます。承認後に管理者が追加したものだけが掲載されます。",
+    "consent": "機密情報がないことを確認し、公開に同意します。",
+    "cancel": "キャンセル",
+    "next": "プレビュー",
+    "back": "編集",
+    "open": "GitHub で Issue を作成 ↗",
+    "final": "入力済みリンクが履歴に残る場合があります。GitHub で Create を押してください。",
+    "long": "以下をコピーし、GitHub の Issue 本文に貼り付けて Create を押してください。",
+    "copy": "投稿をコピー",
+    "copied": "コピー済み",
+    "failed": "上のテキストを手動でコピーしてください",
+    "tooLong": "プロンプトを短くしてください。"
+  },
+  "library": {
+    "more": "その他",
+    "less": "折りたたむ",
+    "market": "公開ライブラリ",
+    "mine": "マイプロンプト",
+    "title": "Easy Prompt リポジトリに接続",
+    "help": "Easy Prompt で同期を有効にし、このリポジトリ専用の読み取りトークンを使用してください。認証情報は localStorage に保存され、同一オリジンのスクリプトから読み取れます。信頼できるサイトと端末でのみ使用してください。",
+    "connect": "保存して接続",
+    "refresh": "更新",
+    "disconnect": "切断",
+    "pinned": "ピン留め済み",
+    "unpinned": "ピン留めなし",
+    "error": "接続、リポジトリ、トークンの権限と同期状態を確認してください。",
+    "heading": "プロンプトを探す",
+    "token": "GitHub トークン",
+    "settings": "設定",
+    "saved": "保存済み",
+    "unset": "未設定",
+    "clear": "認証情報を消去",
+    "confirm": "このブラウザからリポジトリ名とトークンを消去しますか？リモートファイルは残ります。",
+    "keep": "空欄なら保存済みトークンを使用",
+    "storageError": "ブラウザのストレージ権限を確認してください。",
+    "denied": "リポジトリ名、トークンの範囲、Contents 権限を確認してください。"
+  },
+  "header": {
+    "title": "Awesome Prompts",
+    "viewSelected": "選択中（{count}）",
+    "darkMode": "テーマ変更",
+    "github": "GitHub で見る",
+    "easyPrompt": "Easy Prompt を開く"
+  },
+  "search": {
+    "placeholder": "プロンプト、カテゴリ、タグを検索…",
+    "short": "検索…"
+  },
+  "categories": {
+    "all": "すべて"
+  },
+  "filters": {
+    "keywords": "タグで絞り込む",
+    "searchKeywords": "タグを検索…",
+    "showMore": "もっと見る"
+  },
+  "prompts": {
+    "copyHint": "クリックでコピー",
+    "noResults": "一致するプロンプトはありません",
+    "more": "全文を表示",
+    "less": "閉じる"
+  },
+  "modal": {
+    "title": "選択中のプロンプト（{count}）",
+    "noSelected": "選択なし",
+    "remove": "外す",
+    "clearAll": "選択解除",
+    "export": "選択内容をエクスポート",
+    "simpleMode": "本文のみ"
+  },
+  "toast": {
+    "organized": "カテゴリとタグを保存しました",
+    "cleared": "選択解除",
+    "marketError": "読み込めません。再読み込みしてください。",
+    "copied": "コピーしました",
+    "copyFailed": "手動でコピーしてください",
+    "exported": "{count} 件エクスポートしました",
+    "exportFailed": "再度お試しください",
+    "storage": "ブラウザのストレージ権限を確認してください。"
+  },
+  "stars": {
+    "label": "お気に入り",
+    "add": "お気に入りに追加",
+    "remove": "お気に入りから削除"
+  }
+}

@@ -2,8 +2,11 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { organizeRecords, privateRecord } from './src/private.js'
 
-test('private records contain only the four supported fields', () => {
+test('private records keep prompt fields and optional favorite metadata', () => {
   const record = { text: 'A', pinned: true, category: '', tags: [] }
+  const marked = { ...record, favorite: true, favoriteUpdatedAt: 42 }
+  assert.deepEqual(privateRecord(marked), marked)
+  assert.throws(() => privateRecord({ ...record, favorite: 'false' }))
   assert.deepEqual(privateRecord({ ...record, extra: 'ignored' }), record)
   assert.deepEqual(privateRecord({ ...record, tags: ['UI', ' Web design ', 'UI'] }).tags, ['UI', 'Web design'])
 })

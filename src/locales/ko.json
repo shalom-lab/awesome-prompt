@@ -1,0 +1,145 @@
+{
+  "social": {
+    "site": "사이트 공유",
+    "collection": "공유된 프롬프트",
+    "missing": "변경 또는 삭제됨 {count}개",
+    "all": "모두 보기",
+    "link": "링크 복사",
+    "done": "복사됨",
+    "system": "공유…",
+    "close": "닫기",
+    "error": "링크를 직접 복사하세요",
+    "note": "공개 목록 링크입니다. 비공개 내용과 토큰은 포함되지 않습니다."
+  },
+  "organize": {
+    "anyPin": "모든 상태",
+    "edit": "카테고리 및 태그",
+    "short": "분류",
+    "category": "카테고리",
+    "tags": "태그",
+    "empty": "미분류",
+    "keep": "기존 값 유지",
+    "hint": "공백으로 구분하고 Enter로 추가",
+    "save": "저장",
+    "saving": "저장 중…",
+    "error": "네트워크와 쓰기 권한을 확인하세요.",
+    "batch": "선택한 필드만 일괄 변경합니다.",
+    "saved": "카테고리와 태그가 변경되었습니다",
+    "remove": "태그 삭제"
+  },
+  "batch": {
+    "selected": "{count}개 선택",
+    "all": "결과 선택",
+    "cancel": "선택 해제",
+    "export": "내보내기",
+    "share": "공유",
+    "delete": "삭제",
+    "confirm": "비공개 저장소에서 {count}개를 삭제할까요?",
+    "remove": "삭제 확인",
+    "busy": "삭제 중…",
+    "note": "선택한 원격 항목만 삭제합니다. Git 기록과 로컬 복사본은 유지되며 다음 동기화 시 다시 업로드될 수 있습니다.",
+    "write": "Contents 쓰기 권한이 필요합니다. 읽기 전용이면 이번 작업에 쓸 토큰을 입력하세요.",
+    "token": "쓰기 토큰(선택)",
+    "conflict": "원격 파일이 변경되었습니다. 닫고 새로고침한 후 다시 선택하세요.",
+    "error": "삭제를 확인할 수 없습니다. 새로고침 후 네트워크와 쓰기 권한을 확인하세요.",
+    "language": "언어",
+    "theme": "테마 변경",
+    "repository": "비공개 저장소",
+    "review": "선택 항목 확인"
+  },
+  "share": {
+    "start": "제출",
+    "mine": "내 제출 목록",
+    "edit": "제출 내용 수정",
+    "preview": "공개 내용 확인",
+    "title": "제목",
+    "category": "카테고리",
+    "keywords": "태그(공백 또는 쉼표로 구분)",
+    "text": "프롬프트",
+    "hint": "복사본을 수정합니다. 저장소, 토큰, 비공개 태그, 고정 상태는 제외됩니다.",
+    "warning": "GitHub 사용자 이름과 이슈는 심사 중에도 즉시 공개됩니다. 관리자가 승인하고 추가한 항목만 목록에 표시됩니다.",
+    "consent": "민감한 정보가 없음을 확인했고 공개에 동의합니다.",
+    "cancel": "취소",
+    "next": "미리 보기",
+    "back": "수정",
+    "open": "GitHub 이슈 만들기 ↗",
+    "final": "내용이 채워진 링크가 방문 기록에 남을 수 있습니다. GitHub에서 Create를 누르세요.",
+    "long": "아래 내용을 복사해 GitHub 이슈 본문에 붙여넣고 Create를 누르세요.",
+    "copy": "내용 복사",
+    "copied": "복사됨",
+    "failed": "위 내용을 직접 복사하세요",
+    "tooLong": "프롬프트를 줄여 주세요."
+  },
+  "library": {
+    "more": "더 보기",
+    "less": "접기",
+    "market": "공개 마켓",
+    "mine": "내 프롬프트",
+    "title": "Easy Prompt 저장소 연결",
+    "help": "Easy Prompt에서 동기화를 켜고 이 비공개 저장소 전용 읽기 토큰을 사용하세요. 인증 정보는 localStorage에 저장되며 동일 출처 스크립트가 읽을 수 있습니다. 신뢰하는 사이트와 기기에서만 사용하세요.",
+    "connect": "저장 후 연결",
+    "refresh": "새로고침",
+    "disconnect": "연결 해제",
+    "pinned": "고정됨",
+    "unpinned": "고정 안 됨",
+    "error": "연결, 저장소, 토큰 권한 및 동기화 상태를 확인하세요.",
+    "heading": "프롬프트 탐색",
+    "token": "GitHub 토큰",
+    "settings": "설정",
+    "saved": "저장됨",
+    "unset": "미설정",
+    "clear": "인증 정보 삭제",
+    "confirm": "브라우저에서 저장소 이름과 토큰을 삭제할까요? 원격 파일은 유지됩니다.",
+    "keep": "비워 두면 저장한 토큰 사용",
+    "storageError": "브라우저 저장소 권한을 확인하세요.",
+    "denied": "저장소 이름, 토큰 범위 및 Contents 권한을 확인하세요."
+  },
+  "header": {
+    "title": "Awesome Prompts",
+    "viewSelected": "선택 항목 ({count})",
+    "darkMode": "테마 변경",
+    "github": "GitHub에서 보기",
+    "easyPrompt": "Easy Prompt 열기"
+  },
+  "search": {
+    "placeholder": "프롬프트, 카테고리, 태그 검색…",
+    "short": "검색…"
+  },
+  "categories": {
+    "all": "전체"
+  },
+  "filters": {
+    "keywords": "태그 필터",
+    "searchKeywords": "태그 검색…",
+    "showMore": "더 보기"
+  },
+  "prompts": {
+    "copyHint": "클릭하여 복사",
+    "noResults": "일치하는 프롬프트가 없습니다",
+    "more": "더 읽기",
+    "less": "접기"
+  },
+  "modal": {
+    "title": "선택한 프롬프트 ({count})",
+    "noSelected": "선택한 항목 없음",
+    "remove": "제외",
+    "clearAll": "선택 해제",
+    "export": "선택 항목 내보내기",
+    "simpleMode": "본문만 내보내기"
+  },
+  "toast": {
+    "organized": "카테고리와 태그 저장됨",
+    "cleared": "선택 해제됨",
+    "marketError": "목록을 불러올 수 없습니다. 새로고침하세요.",
+    "copied": "복사됨",
+    "copyFailed": "직접 복사하세요",
+    "exported": "{count}개 내보냄",
+    "exportFailed": "내보내기 실패. 다시 시도하세요.",
+    "storage": "브라우저 저장소 권한을 확인하세요."
+  },
+  "stars": {
+    "label": "즐겨찾기",
+    "add": "즐겨찾기에 추가",
+    "remove": "즐겨찾기에서 제거"
+  }
+}

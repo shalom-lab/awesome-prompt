@@ -5,21 +5,29 @@
         <img class="brand" :src="brandUrl" alt="">
         <h1>{{ t('header.title') }}</h1>
       </div>
+      <nav class="library-tabs">
+        <button :aria-pressed="!personal" @click="switchLibrary(false)">{{ t('library.market') }}</button>
+        <button :aria-pressed="personal" @click="switchLibrary(true)">{{ t('library.mine') }}</button>
+      </nav>
       <div class="actions">
         <div class="github-links">
-          <a href="https://github.com/shalom-lab/awesome-prompt" target="_blank" rel="noopener noreferrer" class="github-link" :title="t('header.github')">
+          <a href="https://github.com/shalom-lab/awesome-prompt" target="_blank" rel="noopener noreferrer" class="github-link" :aria-label="t('header.github')" :title="t('header.github')">
             <svg height="18" width="18" viewBox="0 0 16 16" class="github-icon" aria-hidden="true">
               <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
             </svg>
-            GitHub
+            <span class="link-text">GitHub</span>
           </a>
-          <a href="https://github.com/shalom-lab/easy-prompt" target="_blank" rel="noopener noreferrer" class="github-link secondary" :title="t('header.easyPrompt')">
+          <a href="https://github.com/shalom-lab/easy-prompt" target="_blank" rel="noopener noreferrer" class="github-link secondary" :aria-label="t('header.easyPrompt')" :title="t('header.easyPrompt')">
             <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4 6h5a3 3 0 1 1 6 0h4v5a3 3 0 1 1 0 6v4h-5a3 3 0 1 0-6 0H4v-5a3 3 0 1 0 0-6Z"/>
             </svg>
             <span class="link-text">Easy Prompt</span>
           </a>
         </div>
+      <button class="share-site icon-btn" :title="t('social.site')" @click="openSocial([])">
+        <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10.5 6-4m-6 7 6 4"/></svg>
+        <span>{{ t('social.site') }}</span>
+      </button>
         <button @click="toggleDarkMode" class="icon-btn" :title="t('batch.theme')" :aria-label="t('batch.theme')">
           <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true">
             <g v-if="darkMode"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
@@ -27,23 +35,14 @@
           </svg>
         </button>
         <div class="language-select-container">
+          <span class="locale-code" aria-hidden="true">{{ currentLang.toUpperCase() }}</span>
           <select v-model="currentLang" class="language-select" :aria-label="t('batch.language')">
-            <option value="zh">中文</option>
-            <option value="en">English</option>
+            <option v-for="(language, code) in languages" :key="code" :value="code">{{ language }}</option>
           </select>
           <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </div>
       </div>
     </header>
-
-    <nav class="library-tabs">
-      <button :aria-pressed="!personal" @click="switchLibrary(false)">{{ t('library.market') }}</button>
-      <button :aria-pressed="personal" @click="switchLibrary(true)">{{ t('library.mine') }}</button>
-      <button class="share-site" @click="openSocial([])">
-        <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10.5 6-4m-6 7 6 4"/></svg>
-        <span>{{ t('social.site') }}</span>
-      </button>
-    </nav>
     <SocialDialog v-if="social" :url="social.url" :count="social.count" :labels="messages[currentLang].social" @close="social = null" />
     <section v-if="!personal && collection" class="collection">
       <strong>{{ t('social.collection') }} · {{ collection.length }}</strong>
@@ -52,29 +51,42 @@
     </section>
     <ShareDialog v-if="sharing !== null" :texts="sharing" :labels="messages[currentLang].share"
       :categories="marketCategories" @close="sharing = null" />
-    <section v-if="personal" class="connection">
+    <section v-if="personal" class="connection" :class="{ login: !snapshot }">
       <template v-if="snapshot">
         <strong>{{ repo }} · {{ snapshot.length }}</strong>
         <a href="https://github.com/shalom-lab/awesome-prompt/issues?q=is%3Aissue%20author%3A%40me%20%22%5BPrompt%5D%22%20in%3Atitle"
           target="_blank" rel="noopener noreferrer">{{ t('share.mine') }} ↗</a>
-        <button :disabled="busy" @click="connect">{{ busy ? '…' : t('library.refresh') }}</button>
-        <button @click="disconnect">{{ t('library.disconnect') }}</button>
+        <button :disabled="busy" @click="connect(false)">{{ busy ? '…' : t('library.refresh') }}</button>
+        <button @click="disconnect">{{ t('library.settings') }}</button>
       </template>
-      <form v-else autocomplete="off" @submit.prevent="connect">
-        <h2>{{ t('library.title') }}</h2>
+      <form v-else autocomplete="off" @submit.prevent="connect(true)">
+        <div class="lock"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 1 1 10 0v3m-5 5v2"/></svg></div>
+        <h2>{{ t('library.settings') }} · GitHub</h2>
+        <div class="credential-state">
+          <span>{{ savedPair ? t('library.saved') : t('library.unset') }}</span>
+          <button v-if="hasStorage" type="button" class="forget" @click="clearCredentials">{{ t('library.clear') }}</button>
+        </div>
         <p>{{ t('library.help') }}</p>
+        <label>{{ t('batch.repository') }}
         <input v-model.trim="repo" required :disabled="busy" placeholder="owner/repo" :aria-label="t('batch.repository')">
-        <input v-model.trim="token" type="password" required :disabled="busy" autocomplete="new-password" placeholder="GitHub token" aria-label="GitHub token">
+        </label>
+        <label>{{ t('library.token') }}
+        <input v-model.trim="draftToken" type="password" :required="!canReuse" :disabled="busy" autocomplete="new-password" :placeholder="canReuse ? t('library.keep') : t('library.token')" :aria-label="t('library.token')">
+        </label>
         <button :disabled="busy">{{ busy ? '…' : t('library.connect') }}</button>
       </form>
       <p v-if="failure" role="alert">{{ failure }}</p>
     </section>
     <template v-if="!personal || snapshot">
-    <div class="search-container">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-      <span>{{ filteredPrompts.length }} / {{ prompts.length }}</span>
-      <input type="text" v-model="searchQuery" :placeholder="t('search.placeholder')" class="search-input" />
-    </div>
+    <section class="discovery" :class="{ compact: personal }">
+      <LibraryArt v-if="!personal" />
+      <h2 v-if="!personal">{{ t('library.heading') }}</h2>
+      <div class="search-container">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <span>{{ filteredPrompts.length }} / {{ prompts.length }}</span>
+        <input type="search" :aria-label="t('search.placeholder')" v-model="searchQuery" :placeholder="t('search.placeholder')" class="search-input" />
+      </div>
+    </section>
 
     <!-- 类别 Tab 导航 -->
     <div class="category-tabs">
@@ -86,6 +98,9 @@
       <button class="tab-btn tab-btn-all" :class="{ active: selectedCategories.length === 0 }"
         @click="selectedCategories = []">
         {{ t('categories.all') }}
+      </button>
+      <button class="tab-btn favorites-filter" :aria-pressed="favoritesOnly" @click="favoritesOnly = !favoritesOnly">
+        <StarIcon /> {{ t('stars.label') }} <span>{{ favoriteCount }}</span>
       </button>
       <button v-for="category in visibleCategories" :key="category" class="tab-btn mapped" :style="categoryColor(category)" :class="{
         active: selectedCategories.includes(category)
@@ -104,7 +119,8 @@
           {{ t('filters.keywords') }} · {{ selectedKeywords.length }} <span>{{ showFilters ? '−' : '+' }}</span>
         </button>
         <div class="filter-section" :class="{ collapsed: !showFilters }">
-          <h3>{{ t('filters.keywords') }}</h3>
+          <h3><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8Z"/></svg>{{ t('filters.keywords') }}</h3>
+          <button class="reset-tags" v-if="selectedKeywords.length" @click="selectedKeywords = []">{{ t('batch.cancel') }} ({{ selectedKeywords.length }})</button>
           <div class="keyword-search">
             <input type="text" v-model="keywordFilter" :placeholder="t('filters.searchKeywords')"
               class="keyword-search-input" />
@@ -113,7 +129,7 @@
             <label v-for="keyword in filteredKeywords" :key="keyword" class="filter-label keyword-label">
               <input type="checkbox" v-model="selectedKeywords" :value="keyword">
               <span class="checkmark"></span>
-              <span class="label-text">{{ keyword }}</span>
+              <span class="label-text">{{ keyword }}</span><small>{{ tagCounts.get(keyword) }}</small>
             </label>
           </div>
           <button v-if="filteredUniqueKeywords.length > 20 && !showAllKeywords" @click="showAllKeywords = true"
@@ -131,15 +147,19 @@
                 <input type="checkbox" :aria-label="prompt.prompt.slice(0, 60)" :checked="isSelected(prompt)" @change="togglePromptSelection(prompt)" @click.stop>
                 <span class="select-checkmark"></span>
               </label>
+              <button class="star-action" :disabled="busy" :aria-pressed="isFavorite(prompt)" @click.stop="toggleFavorite(prompt)"
+                :title="t(isFavorite(prompt) ? 'stars.remove' : 'stars.add')" :aria-label="t(isFavorite(prompt) ? 'stars.remove' : 'stars.add')">
+                <StarIcon />
+              </button>
+              <button class="copy-action" @click.stop="copyPrompt(prompt.prompt)" :title="t('prompts.copyHint')" :aria-label="t('prompts.copyHint')">
+                <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg>
+              </button>
               <span class="category-tag" :style="categoryColor(prompt.category)">
                 {{ prompt.category }}
               </span>
             </div>
             <small v-if="personal" class="pin-state">{{ t(prompt.pinned ? 'library.pinned' : 'library.unpinned') }}</small>
-            <div class="prompt-content" role="button" tabindex="0" @keydown.enter="copyPrompt(prompt.prompt)" @click="copyPrompt(prompt.prompt)">
-              {{ prompt.prompt }}
-              <div class="copy-hint">{{ t('prompts.copyHint') }}</div>
-            </div>
+            <PromptText :text="prompt.prompt" :labels="messages[currentLang].prompts" @copy="copyPrompt(prompt.prompt)" />
             <div v-if="prompt.keywords.length" class="prompt-keywords">
               <button v-for="keyword in prompt.keywords" :key="keyword" class="keyword-tag" :aria-pressed="selectedKeywords.includes(keyword)"
                 @click="toggleKeyword(keyword)">
@@ -172,6 +192,18 @@
       </div>
       <button class="dismiss" @click="clearSelected" :aria-label="t('batch.cancel')" :title="t('batch.cancel')">×</button>
     </div>
+    <dialog ref="starDialog" class="delete-dialog organize" @close="writeToken = ''" @cancel="busy && $event.preventDefault()">
+      <form @submit.prevent="toggleFavorite(starTarget, true)" autocomplete="off">
+        <h2>{{ t('stars.label') }}</h2>
+        <label>{{ t('batch.write') }}
+          <input required type="password" v-model.trim="writeToken" autocomplete="new-password" :placeholder="t('library.token')" :disabled="busy">
+        </label>
+        <footer>
+          <button type="button" @click="starDialog.close()" :disabled="busy">{{ t('share.cancel') }}</button>
+          <button class="primary" :disabled="busy">{{ t('organize.save') }}</button>
+        </footer>
+      </form>
+    </dialog>
     <dialog ref="editor" class="delete-dialog organize" aria-labelledby="organize-title"
       @cancel="editing && $event.preventDefault()" @close="draft = null; writeToken = ''">
       <form v-if="draft" autocomplete="off" @submit.prevent="saveMetadata">
@@ -221,7 +253,7 @@
       <div class="modal-container" @click.stop>
         <div class="modal-header">
           <h2>{{ t('modal.title').replace('{count}', selectedPrompts.length) }}</h2>
-          <button class="close-btn" @click="closeModal">×</button>
+          <button class="close-btn" :aria-label="t('social.close')" @click="closeModal">×</button>
         </div>
         <div class="modal-body">
           <div v-for="(prompt, index) in selectedPrompts" :key="index" class="selected-prompt-item">
@@ -252,7 +284,7 @@
             <a href="https://github.com/shalom-lab/easy-prompt" 
                target="_blank" 
                class="easy-prompt-link"
-               title="Visit Easy Prompt">
+               :title="t('header.easyPrompt')">
               <svg height="20" width="20" viewBox="0 0 16 16" class="github-icon">
                 <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
               </svg>
@@ -279,15 +311,75 @@
 
 <script setup>
 import { ref, computed, onMounted, watch, nextTick } from 'vue'
-import { messages } from './locales'
+import { messages, languages, preferredLanguage } from './locales'
 
+import PromptText from './PromptText.vue'
+import StarIcon from './StarIcon.vue'
+import LibraryArt from './LibraryArt.vue'
 import SocialDialog from './SocialDialog.vue'
 import ShareDialog from './ShareDialog.vue'
-import { readSnapshot, removeRecords, organizeRecords, splitTags } from './private'
+import { readCredentials, saveCredentials, forgetCredentials } from './credentials.mjs'
+import { readSnapshot, changeFavorite, removeRecords, organizeRecords, splitTags, repositoryName } from './private'
 
 
 const brandUrl = import.meta.env.BASE_URL + 'logo.svg'
 const market = ref([])
+const favoritesOnly = ref(false)
+const publicStars = ref(new Set())
+const starDialog = ref(null)
+const starTarget = ref(null)
+const starKey = 'awesome.public-favorites'
+try {
+  const ids = JSON.parse(localStorage.getItem(starKey) || '[]')
+  if (Array.isArray(ids)) publicStars.value = new Set(ids)
+} catch { /* Local favorites are optional. */ }
+function isFavorite(item) {
+  return personal.value ? !!item.favorite : publicStars.value.has(item.publicId)
+}
+function matchesPin(item) {
+  return !personal.value || pinScope.value === 'all' || item.pinned === (pinScope.value === 'pinned')
+}
+const favoriteCount = computed(() => prompts.value.filter(p => isFavorite(p) && matchesPin(p)).length)
+async function toggleFavorite(item, retry = false) {
+  if (busy.value) return
+  const favorite = !isFavorite(item)
+  if (!personal.value) {
+    const next = new Set(publicStars.value)
+    if (favorite) next.add(item.publicId)
+    else next.delete(item.publicId)
+    try {
+      localStorage.setItem(starKey, JSON.stringify([...next]))
+      publicStars.value = next
+    } catch { showToastMessage('storage') }
+    return
+  }
+  const request = controller
+  busy.value = true
+  failure.value = ''
+  const updated = Math.max(Date.now(), (item.favoriteUpdatedAt || 0) + 1)
+  try {
+    const sha = await changeFavorite(repo.value, writeToken.value || saved.value.token, snapshotSha.value, item.index, favorite, updated)
+    if (request !== controller || !personal.value) return
+    snapshotSha.value = sha
+    Object.assign(snapshot.value[item.index], { favorite, favoriteUpdatedAt: updated })
+    selectedPrompts.value = selectedPrompts.value.map(p => prompts.value[p.index])
+    starDialog.value.close()
+  } catch (e) {
+    if (request !== controller || !personal.value) return
+    if (!retry && ['401', '403', '404'].includes(e.message)) {
+      starTarget.value = item
+      starDialog.value.showModal()
+    } else {
+      starDialog.value.close()
+      failure.value = t.value(['409', '422'].includes(e.message) ? 'batch.conflict' : 'organize.error')
+    }
+  } finally {
+    if (request === controller) {
+      busy.value = false
+      writeToken.value = ''
+    }
+  }
+}
 const social = ref(null)
 const collection = ref(null)
 const missingCount = ref(0)
@@ -300,7 +392,7 @@ async function openSocial(items) {
   const url = new URL(location.pathname, location.origin)
   if (items.length) {
     if (personal.value || items.some(item => !market.value.includes(item))) return
-    const ids = await Promise.all(items.map(item => publicId(item.prompt)))
+    const ids = items.map(item => item.publicId)
     url.hash = 'prompts=' + ids.join('.')
   }
   social.value = { url: url.href, count: items.length }
@@ -313,7 +405,7 @@ async function loadCollection() {
     return
   }
   const requested = new Set(hash.slice(9).split('.'))
-  const ids = await Promise.all(market.value.map(item => publicId(item.prompt)))
+  const ids = market.value.map(item => item.publicId)
   if (hash !== location.hash) return
   collection.value = market.value.filter((_, i) => requested.delete(ids[i]))
   missingCount.value = requested.size
@@ -350,7 +442,7 @@ async function deleteSelection() {
   deleteError.value = ''
   const indexes = selectedPrompts.value.map(p => p.index)
   try {
-    snapshotSha.value = await removeRecords(repo.value, writeToken.value || token.value, snapshotSha.value, indexes)
+    snapshotSha.value = await removeRecords(repo.value, writeToken.value || saved.value.token, snapshotSha.value, indexes)
     const removed = new Set(indexes)
     snapshot.value = snapshot.value.filter((_, i) => !removed.has(i))
     resetFilters()
@@ -398,7 +490,7 @@ async function saveMetadata() {
   if (d.setTags) patch.tags = d.tags
   editing.value = true
   try {
-    snapshotSha.value = await organizeRecords(repo.value, writeToken.value || token.value, snapshotSha.value, d.indexes, patch)
+    snapshotSha.value = await organizeRecords(repo.value, writeToken.value || saved.value.token, snapshotSha.value, d.indexes, patch)
     for (const i of d.indexes) Object.assign(snapshot.value[i], patch)
     resetFilters()
     editor.value.close()
@@ -411,8 +503,13 @@ async function saveMetadata() {
   }
 }
 
-const repo = ref('')
-const token = ref('')
+const saved = ref(readCredentials())
+const repo = ref(saved.value.repo)
+const draftToken = ref('')
+const savedPair = computed(() => !!(saved.value.repo && saved.value.token))
+const hasStorage = computed(() => !!(saved.value.repo || saved.value.token))
+const canReuse = computed(() => savedPair.value && saved.value.repo === repo.value)
+
 const busy = ref(false)
 const failure = ref('')
 let controller
@@ -424,6 +521,7 @@ const prompts = computed(() => personal.value
   : (collection.value ?? market.value))
 
 function resetFilters() {
+  favoritesOnly.value = false
   pinScope.value = 'all'
   selectedCategories.value = []
   selectedKeywords.value = []
@@ -437,10 +535,14 @@ function disconnect() {
   sharing.value = null
   showToast.value = false
   controller?.abort()
+  controller = null
+  starTarget.value = null
   busy.value = false
   snapshotSha.value = ''
   snapshot.value = null
-  repo.value = token.value = failure.value = ''
+  draftToken.value = writeToken.value = failure.value = ''
+  saved.value = readCredentials()
+  repo.value = saved.value.repo
   resetFilters()
 }
 function switchLibrary(next) {
@@ -448,16 +550,41 @@ function switchLibrary(next) {
   disconnect()
   personal.value = next
   simpleExportMode.value = false
+  if (next && savedPair.value) connect(false)
 }
-async function connect() {
+
+function clearCredentials() {
+  if (!window.confirm(t.value('library.confirm'))) return
+  try {
+    forgetCredentials()
+    disconnect()
+  } catch {
+    failure.value = t.value('library.storageError')
+  }
+}
+
+async function connect(persist) {
   if (busy.value) return
   const request = controller = new AbortController()
   busy.value = true
   failure.value = ''
   const timer = setTimeout(() => request.abort(), 20000)
   try {
-    const data = await readSnapshot(repo.value, token.value, request.signal)
-    if (!request.signal.aborted) {
+    const name = repositoryName(repo.value)
+    const key = draftToken.value || (canReuse.value ? saved.value.token : '')
+    const data = await readSnapshot(name, key, request.signal)
+    if (!request.signal.aborted && controller === request) {
+      if (persist) {
+        try {
+          saveCredentials(name, key)
+          saved.value = { repo: name, token: key }
+          repo.value = name
+        } catch {
+          saved.value = readCredentials()
+          failure.value = t.value('library.storageError')
+          return
+        }
+      }
       resetFilters()
       snapshot.value = data.items
       snapshotSha.value = data.sha
@@ -465,11 +592,14 @@ async function connect() {
   } catch (error) {
     if (controller === request && personal.value && busy.value) {
       const status = /^\d{3}$/.test(error.message) ? ' (' + error.message + ')' : ''
-      failure.value = t.value('library.error') + status
+      failure.value = t.value(['401', '403'].includes(error.message) ? 'library.denied' : 'library.error') + status
     }
   } finally {
     clearTimeout(timer)
-    if (controller === request) busy.value = false
+    if (controller === request) {
+      busy.value = false
+      draftToken.value = ''
+    }
   }
 }
 const selectedPrompts = ref([])
@@ -482,7 +612,7 @@ const darkMode = ref(false)
 const showAllKeywords = ref(false)
 const keywordFilter = ref('')
 const showModal = ref(false)
-const currentLang = ref('zh')
+const currentLang = ref(preferredLanguage())
 const simpleExportMode = ref(false)
 
 // 翻译函数
@@ -514,10 +644,11 @@ const loadPrompts = async () => {
       throw new Error(`HTTP error! status: ${response.status}`)
     }
     const data = await response.json()
-    market.value = data.map((p, index) => ({
+    market.value = await Promise.all(data.map(async (p, index) => ({
+      publicId: await publicId(p.prompt ?? p.text),
       index, prompt: p.prompt ?? p.text, category: p.category || t.value('organize.empty'),
       keywords: p.tags ?? p.keywords ?? []
-    }))
+    })))
     await loadCollection()
   } catch (error) {
     console.error('Failed to load prompts:', error)
@@ -535,10 +666,15 @@ const uniqueCategories = computed(() => {
 })
 
 // 获取唯一的关键词列表
-const uniqueKeywords = computed(() => {
-  const keywords = prompts.value.flatMap(p => p.keywords)
-  return [...new Set(keywords)].sort()
+const tagCounts = computed(() => {
+  const counts = new Map()
+  for (const item of prompts.value) {
+    for (const tag of item.keywords) counts.set(tag, (counts.get(tag) || 0) + 1)
+  }
+  return counts
 })
+const uniqueKeywords = computed(() => [...tagCounts.value.keys()].sort((a,b) =>
+  tagCounts.value.get(b) - tagCounts.value.get(a) || a.localeCompare(b, currentLang.value)))
 
 // 过滤后的关键词列表
 const filteredUniqueKeywords = computed(() => {
@@ -562,7 +698,8 @@ const filteredKeywords = computed(() => {
 // 根据筛选条件过滤prompts
 const filteredPrompts = computed(() => {
   return prompts.value.filter(prompt => {
-    if (personal.value && pinScope.value !== 'all' && prompt.pinned !== (pinScope.value === 'pinned')) return false
+    if (favoritesOnly.value && !isFavorite(prompt)) return false
+    if (!matchesPin(prompt)) return false
     // 分类筛选
     const categoryMatch = selectedCategories.value.length === 0 ||
       selectedCategories.value.includes(prompt.category)
@@ -625,7 +762,7 @@ const exportSelected = () => {
   try {
     const exportData = simpleExportMode.value
       ? selectedPrompts.value.map(item => item.prompt)
-      : selectedPrompts.value.map(({ index, ...p }) => personal.value ? snapshot.value[index] : p)
+      : selectedPrompts.value.map(({ index, publicId, ...p }) => personal.value ? snapshot.value[index] : p)
     
     const dataStr = JSON.stringify(exportData, null, 2)
     const dataBlob = new Blob([dataStr], { type: 'application/json' })
@@ -668,7 +805,10 @@ const toggleDarkMode = () => {
 }
 
 watch(currentLang, (lang, oldLang) => {
-  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en'
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang === 'pt' ? 'pt-BR' : lang
+  if (oldLang) {
+    try { localStorage.setItem('awesome.locale', lang) } catch { /* Session-only browsing */ }
+  }
   if (!personal.value || !oldLang) return
   selectedPrompts.value = selectedPrompts.value.map(p => prompts.value[p.index])
   selectedCategories.value = selectedCategories.value.map(c =>

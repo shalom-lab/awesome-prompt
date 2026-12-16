@@ -1,0 +1,145 @@
+{
+  "social": {
+    "site": "Seite teilen",
+    "collection": "Geteilte Prompts",
+    "missing": "Geändert oder nicht verfügbar: {count}",
+    "all": "Alle anzeigen",
+    "link": "Link kopieren",
+    "done": "Kopiert",
+    "system": "Teilen über…",
+    "close": "Schließen",
+    "error": "Link manuell kopieren",
+    "note": "Dieser Link öffnet den öffentlichen Katalog. Private Prompts und Tokens sind nicht enthalten."
+  },
+  "organize": {
+    "anyPin": "Alle Zustände",
+    "edit": "Kategorie und Tags",
+    "short": "Zuordnen",
+    "category": "Kategorie",
+    "tags": "Tags",
+    "empty": "Ohne Kategorie",
+    "keep": "Werte beibehalten",
+    "hint": "Mit Leerzeichen trennen und Enter drücken",
+    "save": "Speichern",
+    "saving": "Speichern…",
+    "error": "Verbindung und Schreibrechte prüfen.",
+    "batch": "Nur markierte Felder werden für die gesamte Auswahl ersetzt.",
+    "saved": "Kategorie und Tags aktualisiert",
+    "remove": "Tag entfernen"
+  },
+  "batch": {
+    "selected": "{count} ausgewählt",
+    "all": "Treffer auswählen",
+    "cancel": "Auswahl aufheben",
+    "export": "Exportieren",
+    "share": "Teilen",
+    "delete": "Löschen",
+    "confirm": "Auswahl aus dem privaten Repository löschen ({count})?",
+    "remove": "Löschen bestätigen",
+    "busy": "Löschen…",
+    "note": "Nur die ausgewählten Einträge im Repository werden gelöscht. Git-Verlauf und lokale Kopien bleiben erhalten. Die Erweiterung kann sie erneut hochladen.",
+    "write": "Schreibzugriff auf Contents ist erforderlich. Bei Lesezugriff bitte ein Schreib-Token für diesen Vorgang eingeben.",
+    "token": "Schreib-Token (optional)",
+    "conflict": "Die Datei wurde geändert. Schließen, aktualisieren und neu auswählen.",
+    "error": "Löschen nicht bestätigt. Aktualisieren und Verbindung sowie Schreibrechte prüfen.",
+    "language": "Sprache",
+    "theme": "Design wechseln",
+    "repository": "Privates Repository",
+    "review": "Auswahl prüfen"
+  },
+  "share": {
+    "start": "Einreichen",
+    "mine": "Meine Beiträge",
+    "edit": "Beitrag bearbeiten",
+    "preview": "Veröffentlichung prüfen",
+    "title": "Titel",
+    "category": "Kategorie",
+    "keywords": "Tags (Leerzeichen oder Komma)",
+    "text": "Prompt",
+    "hint": "Sie bearbeiten eine Kopie. Repository, Token, private Tags und Markierungen bleiben privat.",
+    "warning": "Ihr GitHub-Name und das Issue sind sofort öffentlich, auch während der Prüfung. Nur genehmigte und vom Team hinzugefügte Beiträge erscheinen im Katalog.",
+    "consent": "Ich habe auf vertrauliche Daten geprüft und stimme der Veröffentlichung zu.",
+    "cancel": "Abbrechen",
+    "next": "Vorschau",
+    "back": "Bearbeiten",
+    "open": "GitHub-Issue erstellen ↗",
+    "final": "Der vorausgefüllte Link kann im Browserverlauf bleiben. Auf GitHub auf Create klicken.",
+    "long": "Text unten in das GitHub-Issue kopieren und auf Create klicken.",
+    "copy": "Beitrag kopieren",
+    "copied": "Kopiert",
+    "failed": "Text oben manuell kopieren",
+    "tooLong": "Bitte den Prompt kürzen."
+  },
+  "library": {
+    "more": "weitere",
+    "less": "Weniger",
+    "market": "Katalog",
+    "mine": "Meine Prompts",
+    "title": "Easy Prompt verbinden",
+    "help": "Sync in Easy Prompt aktivieren und ein Lesetoken nur für dieses private Repository nutzen. Zugangsdaten bleiben im localStorage und sind für Skripte desselben Ursprungs lesbar. Nur auf vertrauenswürdigen Geräten und Seiten nutzen.",
+    "connect": "Speichern und verbinden",
+    "refresh": "Aktualisieren",
+    "disconnect": "Trennen",
+    "pinned": "Angeheftet",
+    "unpinned": "Nicht angeheftet",
+    "error": "Verbindung, privates Repository, Token-Rechte und Synchronisierung prüfen.",
+    "heading": "Prompts entdecken",
+    "token": "GitHub-Token",
+    "settings": "Einstellungen",
+    "saved": "Gespeichert",
+    "unset": "Nicht eingerichtet",
+    "clear": "Zugangsdaten löschen",
+    "confirm": "Repository und Token aus diesem Browser entfernen? Die Dateien auf GitHub bleiben erhalten.",
+    "keep": "Leer lassen, um das Token zu behalten",
+    "storageError": "Speicherberechtigung des Browsers prüfen.",
+    "denied": "Repository, Token-Umfang und Contents-Rechte prüfen."
+  },
+  "header": {
+    "title": "Awesome Prompts",
+    "viewSelected": "Auswahl ({count})",
+    "darkMode": "Design wechseln",
+    "github": "Auf GitHub ansehen",
+    "easyPrompt": "Easy Prompt öffnen"
+  },
+  "search": {
+    "placeholder": "Prompts, Kategorien oder Tags suchen…",
+    "short": "Suchen…"
+  },
+  "categories": {
+    "all": "Alle"
+  },
+  "filters": {
+    "keywords": "Nach Tags filtern",
+    "searchKeywords": "Tags suchen…",
+    "showMore": "Mehr Tags"
+  },
+  "prompts": {
+    "copyHint": "Zum Kopieren klicken",
+    "noResults": "Keine passenden Prompts",
+    "more": "Weiterlesen",
+    "less": "Weniger"
+  },
+  "modal": {
+    "title": "Auswahl ({count})",
+    "noSelected": "Nichts ausgewählt",
+    "remove": "Entfernen",
+    "clearAll": "Auswahl aufheben",
+    "export": "Auswahl exportieren",
+    "simpleMode": "Nur Text exportieren"
+  },
+  "toast": {
+    "organized": "Kategorie und Tags gespeichert",
+    "cleared": "Auswahl aufgehoben",
+    "marketError": "Katalog nicht verfügbar. Seite neu laden.",
+    "copied": "Prompt kopiert",
+    "copyFailed": "Bitte manuell kopieren",
+    "exported": "Exportierte Prompts: {count}",
+    "exportFailed": "Export fehlgeschlagen. Erneut versuchen.",
+    "storage": "Speicherberechtigung des Browsers prüfen."
+  },
+  "stars": {
+    "label": "Favoriten",
+    "add": "Als Favorit markieren",
+    "remove": "Aus Favoriten entfernen"
+  }
+}

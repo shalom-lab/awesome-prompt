@@ -1,0 +1,145 @@
+{
+  "social": {
+    "site": "Partager le site",
+    "collection": "Prompts partagés",
+    "missing": "Modifiés ou indisponibles : {count}",
+    "all": "Tout voir",
+    "link": "Copier le lien",
+    "done": "Copié",
+    "system": "Partager via…",
+    "close": "Fermer",
+    "error": "Copiez le lien manuellement",
+    "note": "Ce lien ouvre le catalogue public. Aucun prompt privé ni jeton n’est inclus."
+  },
+  "organize": {
+    "anyPin": "Tous les statuts",
+    "edit": "Catégorie et tags",
+    "short": "Classer",
+    "category": "Catégorie",
+    "tags": "Tags",
+    "empty": "Sans catégorie",
+    "keep": "Conserver les valeurs",
+    "hint": "Séparez par des espaces, puis Entrée",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "error": "Vérifiez la connexion et les droits d’écriture.",
+    "batch": "Seuls les champs cochés seront remplacés pour toute la sélection.",
+    "saved": "Catégorie et tags modifiés",
+    "remove": "Retirer le tag"
+  },
+  "batch": {
+    "selected": "Sélection : {count}",
+    "all": "Sélectionner les résultats",
+    "cancel": "Désélectionner",
+    "export": "Exporter",
+    "share": "Partager",
+    "delete": "Supprimer",
+    "confirm": "Supprimer ces prompts du dépôt privé ({count}) ?",
+    "remove": "Confirmer la suppression",
+    "busy": "Suppression…",
+    "note": "Seules les entrées distantes seront supprimées. L’historique Git et les copies locales restent intacts. La prochaine synchronisation peut les renvoyer.",
+    "write": "L’accès en écriture à Contents est requis. En lecture seule, saisissez un jeton d’écriture pour cette opération.",
+    "token": "Jeton d’écriture (facultatif)",
+    "conflict": "Le fichier a changé. Fermez, actualisez et refaites la sélection.",
+    "error": "Suppression non confirmée. Actualisez et vérifiez la connexion et les droits d’écriture.",
+    "language": "Langue",
+    "theme": "Changer de thème",
+    "repository": "Dépôt privé",
+    "review": "Vérifier la sélection"
+  },
+  "share": {
+    "start": "Proposer",
+    "mine": "Mes propositions",
+    "edit": "Modifier la proposition",
+    "preview": "Vérifier le contenu public",
+    "title": "Titre",
+    "category": "Catégorie",
+    "keywords": "Tags (espaces ou virgules)",
+    "text": "Prompt",
+    "hint": "Vous modifiez une copie. Le dépôt, le jeton, les tags privés et l’épinglage sont exclus.",
+    "warning": "Votre nom GitHub et l’issue seront publics immédiatement, même pendant l’examen. Seuls les prompts acceptés et ajoutés par l’équipe seront publiés au catalogue.",
+    "consent": "J’ai vérifié l’absence de données sensibles et j’accepte la publication.",
+    "cancel": "Annuler",
+    "next": "Aperçu",
+    "back": "Modifier",
+    "open": "Créer une issue GitHub ↗",
+    "final": "Le lien prérempli peut rester dans l’historique. Cliquez sur Create sur GitHub.",
+    "long": "Copiez le contenu ci-dessous dans le corps de l’issue GitHub et cliquez sur Create.",
+    "copy": "Copier la proposition",
+    "copied": "Copié",
+    "failed": "Copiez le texte ci-dessus manuellement",
+    "tooLong": "Raccourcissez le prompt."
+  },
+  "library": {
+    "more": "autres",
+    "less": "Réduire",
+    "market": "Catalogue",
+    "mine": "Mes prompts",
+    "title": "Connecter un dépôt Easy Prompt",
+    "help": "Activez la synchronisation Easy Prompt et limitez le jeton à la lecture de ce dépôt privé. Les identifiants restent dans localStorage, accessible aux scripts de même origine. Utilisez un site et un appareil de confiance.",
+    "connect": "Enregistrer et connecter",
+    "refresh": "Actualiser",
+    "disconnect": "Déconnecter",
+    "pinned": "Épinglés",
+    "unpinned": "Non épinglés",
+    "error": "Vérifiez la connexion, le dépôt privé, les droits du jeton et la synchronisation.",
+    "heading": "Explorer les prompts",
+    "token": "Jeton GitHub",
+    "settings": "Paramètres",
+    "saved": "Enregistré",
+    "unset": "Non configuré",
+    "clear": "Effacer les identifiants",
+    "confirm": "Effacer le dépôt et le jeton de ce navigateur ? Les fichiers distants seront conservés.",
+    "keep": "Laisser vide pour réutiliser le jeton",
+    "storageError": "Vérifiez les autorisations de stockage du navigateur.",
+    "denied": "Vérifiez le nom du dépôt, la portée du jeton et les droits Contents."
+  },
+  "header": {
+    "title": "Awesome Prompts",
+    "viewSelected": "Sélection ({count})",
+    "darkMode": "Changer de thème",
+    "github": "Voir sur GitHub",
+    "easyPrompt": "Ouvrir Easy Prompt"
+  },
+  "search": {
+    "placeholder": "Rechercher un prompt, une catégorie ou un tag…",
+    "short": "Rechercher…"
+  },
+  "categories": {
+    "all": "Tout"
+  },
+  "filters": {
+    "keywords": "Filtrer par tag",
+    "searchKeywords": "Rechercher un tag…",
+    "showMore": "Plus de tags"
+  },
+  "prompts": {
+    "copyHint": "Cliquer pour copier",
+    "noResults": "Aucun prompt correspondant",
+    "more": "Lire la suite",
+    "less": "Réduire"
+  },
+  "modal": {
+    "title": "Sélection ({count})",
+    "noSelected": "Aucune sélection",
+    "remove": "Retirer",
+    "clearAll": "Désélectionner",
+    "export": "Exporter la sélection",
+    "simpleMode": "Texte seul"
+  },
+  "toast": {
+    "organized": "Catégorie et tags enregistrés",
+    "cleared": "Sélection effacée",
+    "marketError": "Catalogue indisponible. Actualisez la page.",
+    "copied": "Prompt copié",
+    "copyFailed": "Copiez le texte manuellement",
+    "exported": "Prompts exportés : {count}",
+    "exportFailed": "Échec de l’export. Réessayez.",
+    "storage": "Vérifiez les autorisations de stockage du navigateur."
+  },
+  "stars": {
+    "label": "Favoris",
+    "add": "Ajouter aux favoris",
+    "remove": "Retirer des favoris"
+  }
+}

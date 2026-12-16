@@ -1,0 +1,145 @@
+{
+  "social": {
+    "site": "Share site",
+    "collection": "Shared prompts",
+    "missing": "{count} updated or unavailable",
+    "all": "View all",
+    "link": "Copy link",
+    "done": "Copied",
+    "system": "Share via…",
+    "close": "Close",
+    "error": "Copy the link manually",
+    "note": "This link opens the public catalog. Private prompts and tokens are excluded."
+  },
+  "organize": {
+    "anyPin": "All pin states",
+    "edit": "Category & tags",
+    "short": "Categorize",
+    "category": "Category",
+    "tags": "Tags",
+    "empty": "Uncategorized",
+    "keep": "Keep existing values",
+    "hint": "Separate tags with spaces. Enter to add",
+    "save": "Save",
+    "saving": "Saving…",
+    "error": "Could not save. Check connection and write permission.",
+    "batch": "Only checked fields will be replaced across the selection.",
+    "saved": "Category and tags updated",
+    "remove": "Remove tag"
+  },
+  "batch": {
+    "selected": "{count} selected",
+    "all": "Select results",
+    "cancel": "Deselect all",
+    "export": "Export",
+    "share": "Share",
+    "delete": "Delete",
+    "confirm": "Delete {count} prompts from the private repository?",
+    "remove": "Confirm deletion",
+    "busy": "Deleting…",
+    "note": "Only these remote records will be removed. Git history and local copies remain. The extension may upload them again on the next sync.",
+    "write": "Contents write permission is required. If connected read-only, enter a write token for this request.",
+    "token": "Write token (optional)",
+    "conflict": "The remote file changed. Close, refresh and reselect.",
+    "error": "Deletion unconfirmed. Refresh and check your connection and write permission.",
+    "language": "Language",
+    "theme": "Toggle theme",
+    "repository": "Private repository",
+    "review": "Review selection"
+  },
+  "share": {
+    "start": "Submit to market",
+    "mine": "My submissions",
+    "edit": "Edit submission",
+    "preview": "Review public content",
+    "title": "Submission title",
+    "category": "Category",
+    "keywords": "Tags (space or comma separated)",
+    "text": "Prompt",
+    "hint": "Edit a copy. Your repository, token, private tags and pin status are excluded.",
+    "warning": "Your GitHub username and issue will be public immediately, even during review. Only accepted entries added by a maintainer appear in the market.",
+    "consent": "I checked for sensitive information and agree to share this publicly.",
+    "cancel": "Cancel",
+    "next": "Preview",
+    "back": "Edit",
+    "open": "Create issue on GitHub ↗",
+    "final": "The prefilled link may remain in browser history. Click Create on GitHub to submit.",
+    "long": "Copy the submission below, paste it into the GitHub issue body and click Create.",
+    "copy": "Copy submission",
+    "copied": "Copied",
+    "failed": "Copy the text above manually",
+    "tooLong": "Submission too long. Shorten the prompt."
+  },
+  "library": {
+    "more": "more",
+    "less": "Less",
+    "market": "Marketplace",
+    "mine": "My prompts",
+    "title": "Connect your Easy Prompt repository",
+    "help": "Enable sync in Easy Prompt first. Use a read-only token scoped to this private repository. Credentials persist in localStorage and are accessible to same-origin scripts. Use only trusted sites and devices.",
+    "connect": "Save and connect",
+    "refresh": "Refresh",
+    "disconnect": "Disconnect",
+    "pinned": "Pinned",
+    "unpinned": "Unpinned",
+    "error": "Check your connection, private repository, token permissions and extension sync status.",
+    "heading": "Explore prompts",
+    "token": "GitHub token",
+    "settings": "Settings",
+    "saved": "Saved",
+    "unset": "Not set",
+    "clear": "Clear credentials",
+    "confirm": "Remove the saved repository and token from this browser? Remote files will remain.",
+    "keep": "Leave blank to reuse the saved token",
+    "storageError": "Check browser storage permissions to save or clear credentials.",
+    "denied": "Check the repository name, token scope and Contents permissions."
+  },
+  "header": {
+    "title": "Awesome Prompts",
+    "viewSelected": "Selected Prompts ({count})",
+    "darkMode": "Toggle Dark Mode",
+    "github": "View on GitHub",
+    "easyPrompt": "Visit Easy Prompt"
+  },
+  "search": {
+    "placeholder": "Search prompts, categories or tags…",
+    "short": "Search…"
+  },
+  "categories": {
+    "all": "All"
+  },
+  "filters": {
+    "keywords": "Filter by Tags",
+    "searchKeywords": "Search tags...",
+    "showMore": "Show More Tags"
+  },
+  "prompts": {
+    "copyHint": "Click to copy",
+    "noResults": "No matching prompts found",
+    "more": "Read more",
+    "less": "Show less"
+  },
+  "modal": {
+    "title": "Selected Prompts ({count})",
+    "noSelected": "No prompts selected",
+    "remove": "Remove",
+    "clearAll": "Clear All",
+    "export": "Export selected",
+    "simpleMode": "Simple Mode (Export prompt text only)"
+  },
+  "toast": {
+    "organized": "Category and tags saved",
+    "cleared": "Selection cleared",
+    "marketError": "Could not load the market. Refresh to retry.",
+    "copied": "Prompt copied to clipboard",
+    "copyFailed": "Copy failed, please copy manually",
+    "exported": "Exported {count} prompts",
+    "exportFailed": "Export failed, please try again",
+    "storage": "Check browser storage permissions to save or clear credentials."
+  },
+  "stars": {
+    "label": "Favorites",
+    "add": "Add to favorites",
+    "remove": "Remove from favorites"
+  }
+}

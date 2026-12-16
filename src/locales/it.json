@@ -1,0 +1,145 @@
+{
+  "social": {
+    "site": "Condividi sito",
+    "collection": "Prompt condivisi",
+    "missing": "Modificati o non disponibili: {count}",
+    "all": "Mostra tutti",
+    "link": "Copia link",
+    "done": "Copiato",
+    "system": "Condividi tramite…",
+    "close": "Chiudi",
+    "error": "Copia il link manualmente",
+    "note": "Il link apre il catalogo pubblico. Prompt privati e token sono esclusi."
+  },
+  "organize": {
+    "anyPin": "Tutti gli stati",
+    "edit": "Categoria e tag",
+    "short": "Classifica",
+    "category": "Categoria",
+    "tags": "Tag",
+    "empty": "Senza categoria",
+    "keep": "Mantieni i valori",
+    "hint": "Separa con spazi e premi Invio",
+    "save": "Salva",
+    "saving": "Salvataggio…",
+    "error": "Controlla la connessione e i permessi di scrittura.",
+    "batch": "Verranno sostituiti solo i campi spuntati per tutta la selezione.",
+    "saved": "Categoria e tag aggiornati",
+    "remove": "Rimuovi tag"
+  },
+  "batch": {
+    "selected": "Selezionati: {count}",
+    "all": "Seleziona risultati",
+    "cancel": "Deseleziona",
+    "export": "Esporta",
+    "share": "Condividi",
+    "delete": "Elimina",
+    "confirm": "Eliminare i prompt selezionati dal repository privato ({count})?",
+    "remove": "Conferma eliminazione",
+    "busy": "Eliminazione…",
+    "note": "Verranno eliminate solo le voci remote. La cronologia Git e le copie locali rimarranno. L’estensione potrebbe caricarle di nuovo alla prossima sincronizzazione.",
+    "write": "Serve il permesso di scrittura per Contents. Se hai accesso in sola lettura, inserisci un token di scrittura per questa operazione.",
+    "token": "Token di scrittura (facoltativo)",
+    "conflict": "Il file è cambiato. Chiudi, aggiorna e seleziona di nuovo.",
+    "error": "Eliminazione non confermata. Aggiorna e controlla la connessione e i permessi di scrittura.",
+    "language": "Lingua",
+    "theme": "Cambia tema",
+    "repository": "Repository privato",
+    "review": "Rivedi selezione"
+  },
+  "share": {
+    "start": "Proponi",
+    "mine": "Le mie proposte",
+    "edit": "Modifica proposta",
+    "preview": "Verifica contenuto pubblico",
+    "title": "Titolo",
+    "category": "Categoria",
+    "keywords": "Tag (spazi o virgole)",
+    "text": "Prompt",
+    "hint": "Modifichi una copia. Il repository, il token, i tag privati e lo stato di fissaggio non sono inclusi.",
+    "warning": "Il tuo nome GitHub e la segnalazione saranno pubblici da subito, anche durante la revisione. Solo le proposte approvate e aggiunte dal team appariranno nel catalogo.",
+    "consent": "Ho verificato che non ci siano dati sensibili e acconsento alla pubblicazione.",
+    "cancel": "Annulla",
+    "next": "Anteprima",
+    "back": "Modifica",
+    "open": "Crea issue su GitHub ↗",
+    "final": "Il link precompilato potrebbe restare nella cronologia. Fai clic su Create su GitHub.",
+    "long": "Copia il testo qui sotto nel corpo della issue su GitHub e fai clic su Create.",
+    "copy": "Copia proposta",
+    "copied": "Copiato",
+    "failed": "Copia il testo manualmente",
+    "tooLong": "Accorcia il prompt."
+  },
+  "library": {
+    "more": "altre",
+    "less": "Riduci",
+    "market": "Catalogo",
+    "mine": "I miei prompt",
+    "title": "Collega il repository di Easy Prompt",
+    "help": "Attiva la sincronizzazione in Easy Prompt e usa un token di lettura limitato al repository privato. Le credenziali restano in localStorage e sono accessibili agli script della stessa origine. Usa solo siti e dispositivi fidati.",
+    "connect": "Salva e connetti",
+    "refresh": "Aggiorna",
+    "disconnect": "Disconnetti",
+    "pinned": "Fissati",
+    "unpinned": "Non fissati",
+    "error": "Controlla la connessione, il repository, i permessi del token e la sincronizzazione.",
+    "heading": "Esplora i prompt",
+    "token": "Token GitHub",
+    "settings": "Impostazioni",
+    "saved": "Salvato",
+    "unset": "Non configurato",
+    "clear": "Cancella credenziali",
+    "confirm": "Rimuovere repository e token da questo browser? I file remoti rimarranno.",
+    "keep": "Lascia vuoto per usare il token salvato",
+    "storageError": "Controlla i permessi di archiviazione del browser.",
+    "denied": "Verifica repository, ambito del token e permessi Contents."
+  },
+  "header": {
+    "title": "Awesome Prompts",
+    "viewSelected": "Selezionati ({count})",
+    "darkMode": "Cambia tema",
+    "github": "Vedi su GitHub",
+    "easyPrompt": "Apri Easy Prompt"
+  },
+  "search": {
+    "placeholder": "Cerca prompt, categorie o tag…",
+    "short": "Cerca…"
+  },
+  "categories": {
+    "all": "Tutti"
+  },
+  "filters": {
+    "keywords": "Filtra per tag",
+    "searchKeywords": "Cerca tag…",
+    "showMore": "Altri tag"
+  },
+  "prompts": {
+    "copyHint": "Fai clic per copiare",
+    "noResults": "Nessun prompt trovato",
+    "more": "Leggi tutto",
+    "less": "Riduci"
+  },
+  "modal": {
+    "title": "Selezionati ({count})",
+    "noSelected": "Nessuna selezione",
+    "remove": "Rimuovi",
+    "clearAll": "Deseleziona",
+    "export": "Esporta selezione",
+    "simpleMode": "Solo testo"
+  },
+  "toast": {
+    "organized": "Categoria e tag salvati",
+    "cleared": "Selezione rimossa",
+    "marketError": "Catalogo non disponibile. Aggiorna la pagina.",
+    "copied": "Prompt copiato",
+    "copyFailed": "Copia manualmente",
+    "exported": "Prompt esportati: {count}",
+    "exportFailed": "Esportazione non riuscita. Riprova.",
+    "storage": "Controlla i permessi di archiviazione del browser."
+  },
+  "stars": {
+    "label": "Preferiti",
+    "add": "Aggiungi ai preferiti",
+    "remove": "Rimuovi dai preferiti"
+  }
+}
