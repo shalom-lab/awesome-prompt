@@ -26,7 +26,7 @@
 
 To reuse prompts on other sites, select cards and **Export**. In [Easy Prompt](https://github.com/shalom-lab/easy-prompt), choose **Import → Confirm**, pin a prompt, then right-click an editable field and choose **Insert Prompt**.
 
-**11 interface languages.** Browser preferences select Simplified or Traditional Chinese, English, Japanese, Korean, French, German, Spanish, Portuguese, Russian or Italian. Your manual selection takes priority.
+**11 interface languages.** Browser preferences select Simplified or Traditional Chinese, English, Japanese, Korean, French, German, Spanish, Portuguese, Russian or Italian. The site remembers the initial match in localStorage. Changing the language updates this preference.
 
 <a name="byok"></a>
 

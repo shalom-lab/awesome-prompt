@@ -13,7 +13,7 @@ export function preferredLanguage() {
     const saved = localStorage.getItem('awesome.locale')
     if (Object.hasOwn(languages, saved)) return saved
   } catch { /* Storage may be disabled. */ }
-  for (const locale of navigator.languages || [navigator.language]) {
+  for (const locale of navigator.languages?.length ? navigator.languages : [navigator.language]) {
     const [code, ...parts] = locale.toLowerCase().split('-')
     if (code === 'zh' && !parts.includes('hans') &&
         parts.some(part => ['hant', 'tw', 'hk', 'mo'].includes(part))) return 'zh-Hant'

@@ -892,9 +892,7 @@ const toggleDarkMode = () => {
 
 watch(currentLang, (lang, oldLang) => {
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang === 'pt' ? 'pt-BR' : lang
-  if (oldLang) {
-    try { localStorage.setItem('awesome.locale', lang) } catch { /* Session-only browsing */ }
-  }
+  try { localStorage.setItem('awesome.locale', lang) } catch { /* Session-only browsing */ }
   if (!personal.value || !oldLang) return
   selectedPrompts.value = selectedPrompts.value.map(p => prompts.value[p.index])
   selectedCategories.value = selectedCategories.value.map(c =>
