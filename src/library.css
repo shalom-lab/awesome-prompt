@@ -476,6 +476,20 @@ button.keyword-tag { border: 0; font-family: inherit; overflow-wrap: anywhere; }
 .login h2 { font-size: 22px; }
 .login label { font: 600 14px system-ui; margin-top: 6px; }
 .connection.login input { display: block; width: 100%; margin-top: 7px; }
+.repo-field { position: relative; }
+.repo-field input { padding-right: 44px; font-weight: 600; }
+.repo-field a {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  color: var(--muted);
+}
+.repo-field a:is(:hover, :focus-visible) { background: var(--tint); color: var(--ink); }
 .login button { margin-top: 10px; }
 .login .connect-button { display: flex; align-items: center; justify-content: center; gap: 8px; }
 .login .connect-button:disabled { opacity: 1; cursor: progress; }

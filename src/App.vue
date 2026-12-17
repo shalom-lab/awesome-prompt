@@ -12,9 +12,7 @@
       <div class="actions">
         <div class="github-links">
           <a href="https://github.com/shalom-lab/awesome-prompt" target="_blank" rel="noopener noreferrer" class="github-link" :aria-label="t('header.github')" :title="t('header.github')">
-            <svg height="18" width="18" viewBox="0 0 16 16" class="github-icon" aria-hidden="true">
-              <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
-            </svg>
+            <GitHubIcon />
             <span class="link-text">GitHub</span>
           </a>
           <a href="https://github.com/shalom-lab/easy-prompt" target="_blank" rel="noopener noreferrer" class="github-link secondary" :aria-label="t('header.easyPrompt')" :title="t('header.easyPrompt')">
@@ -67,9 +65,14 @@
           <button v-if="hasStorage" type="button" class="forget" @click="clearCredentials">{{ t('library.clear') }}</button>
         </div>
         <p>{{ t('library.help') }}</p>
-        <label>{{ t('batch.repository') }}
-        <input v-model.trim="repo" required :disabled="busy" placeholder="owner/repo" :aria-label="t('batch.repository')">
-        </label>
+        <div class="repo-field">
+          <label for="repo-name">{{ t('batch.repository') }}</label>
+          <input id="repo-name" v-model.trim="repo" required :disabled="busy" placeholder="owner/repo" spellcheck="false">
+          <a v-if="repoLink" :href="repoLink" target="_blank" rel="noopener noreferrer"
+            :aria-label="t('header.github') + ' · ' + repoLink" :title="repoLink">
+            <GitHubIcon />
+          </a>
+        </div>
         <label>{{ t('library.token') }}
         <input v-model.trim="draftToken" type="password" :required="!canReuse" :disabled="busy" autocomplete="new-password" :placeholder="canReuse ? t('library.keep') : t('library.token')" :aria-label="t('library.token')">
         </label>
@@ -331,9 +334,7 @@
              target="_blank" rel="noopener noreferrer"
              class="easy-prompt-link"
              :title="t('header.easyPrompt')">
-            <svg height="17" width="17" aria-hidden="true" viewBox="0 0 16 16" class="github-icon">
-              <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
-            </svg>
+            <GitHubIcon width="17" height="17" />
             Easy Prompt
           </a>
           <div class="modal-actions">
@@ -359,6 +360,7 @@ import { ref, computed, onMounted, watch, nextTick } from 'vue'
 import { messages, languages, preferredLanguage } from './locales'
 
 import PromptText from './PromptText.vue'
+import GitHubIcon from './GitHubIcon.vue'
 import StarIcon from './StarIcon.vue'
 import LibraryArt from './LibraryArt.vue'
 import SocialDialog from './SocialDialog.vue'
@@ -585,6 +587,10 @@ async function saveEdits() {
 
 const saved = ref(readCredentials())
 const repo = ref(saved.value.repo)
+const repoLink = computed(() => {
+  try { return 'https://github.com/' + repositoryName(repo.value) }
+  catch { return '' }
+})
 const draftToken = ref('')
 const savedPair = computed(() => !!(saved.value.repo && saved.value.token))
 const hasStorage = computed(() => !!(saved.value.repo || saved.value.token))

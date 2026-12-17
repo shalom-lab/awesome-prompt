@@ -35,7 +35,7 @@ To reuse prompts on other sites, select cards and **Export**. In [Easy Prompt](h
 1. Create a **private GitHub repository** with any name. Initialize it with a README. Keep tokens out of the repository.
 2. [Create a fine-grained token](https://github.com/settings/personal-access-tokens/new) limited to that repository. Grant **Contents → Read and write** for the extension. Use a separate **Contents → Read-only** token for the website.
 3. In **Settings → GitHub sync**, enter `owner/repo` or a GitHub repository URL and the extension token. Choose **Pinned** (default), **Unpinned** or **All**. Click **Save & sync** and allow GitHub API access.
-4. Open **Settings** using the gear to the right of the share button, enter the same repository and your website token, then select **Save and connect**. Browse with read-only access. Supply a temporary write token when changing categories, tags, favorites or deleting entries.
+4. Open **Settings** using the gear to the right of the share button, enter the same repository and your website token, then select **Save and connect**. The GitHub icon inside the repository field opens the entered repository in a new tab. Browse with read-only access. Supply a temporary write token when changing categories, tags, favorites or deleting entries.
 
 > [!IMPORTANT]
 > Credentials persist in plain text across reloads, browser restarts and visits to Featured Prompts. Scripts on the same origin can read them, including other Pages projects under the same domain. Use a trusted, dedicated origin and minimal permissions. Never put tokens in URLs, repositories, build variables or issues.
@@ -106,7 +106,7 @@ Deleting on the website affects the current remote file only. Git history and lo
 
 ## 📮 Share or contribute
 
-**Share public prompts.** Use the header share button for the site, or select public cards and choose **Share** for a collection. Copy the link or use the system share sheet, X or LinkedIn. Changed or removed prompts may disappear from old links.
+**Share public prompts.** Site and collection links use the current site’s address. Sharing from a deployed fork links to that fork. Use the header share button for the site, or select public cards and choose **Share** for a collection. Copy the link or use the system share sheet, X or LinkedIn. Changed or removed prompts may disappear from old links.
 
 **Submit via GitHub Issue.** In **My prompts**, select one or more cards, choose **Share**, enter one Issue title, then preview and confirm. Each prompt keeps its own category and tags. Click **Create** on GitHub to submit for review. Switching libraries clears the selection.
 
